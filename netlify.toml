@@ -22,3 +22,10 @@
     X-Frame-Options = "DENY"
     Permissions-Policy = "camera=(), geolocation=(), microphone=(self)"
     Strict-Transport-Security = "max-age=31536000"
+
+# PRE-LAUNCH ONLY: keep the whole site out of search engines while testing.
+# Delete this block on launch day (see LAUNCH-CHECKLIST.md).
+[[headers]]
+  for = "/*"
+  [headers.values]
+    X-Robots-Tag = "noindex, nofollow"
