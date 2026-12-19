@@ -13,7 +13,7 @@ export async function loadMode() {
     const r = await fetch('/api/config', { headers: { accept: 'application/json' } });
     if (!r.ok) return { live: false };
     const j = await r.json();
-    return { live: !!j.checkoutReady, ...j };
+    return { live: !!j.checkoutReady, server: true, ...j };
   } catch { return { live: false }; }
 }
 

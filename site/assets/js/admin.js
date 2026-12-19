@@ -17,7 +17,7 @@ import { loadSite, loadMode, esc, money, chrome } from './common.js';
 
   function signIn(msg = '') {
     app.innerHTML = `<div class="login"><h1>Orders</h1>
-      ${mode.live ? '' : '<div class="notice"><p><b>Not connected yet.</b> The order area works once the site is deployed with its environment variables set. See README.md.</p></div>'}
+      ${!mode.server ? '<div class="notice"><p><b>Not connected yet.</b> The order area works once the site is deployed with its environment variables set. See README.md.</p></div>' : mode.adminReady === false ? '<div class="notice"><p><b>Almost there.</b> Add ADMIN_PASSWORD and SESSION_SECRET in Netlify, then republish.</p></div>' : ''}
       <form id="lf"><div class="field"><label for="pw">Passphrase</label><input type="password" id="pw" autocomplete="current-password" required></div>
       <p class="err" id="le">${esc(msg)}</p><button class="btn">Sign in</button></form></div>`;
     document.getElementById('lf').onsubmit = async e => {
