@@ -1,0 +1,24 @@
+# Truly True — Netlify configuration
+[build]
+  publish = "site"
+  command = ""          # no build step: the site is plain HTML, CSS and JS
+
+[functions]
+  directory = "netlify/functions"
+  node_bundler = "esbuild"
+
+# The private order area must never be indexed or cached
+[[headers]]
+  for = "/admin.html"
+  [headers.values]
+    X-Robots-Tag = "noindex, nofollow"
+    Cache-Control = "no-store"
+
+[[headers]]
+  for = "/*"
+  [headers.values]
+    X-Content-Type-Options = "nosniff"
+    Referrer-Policy = "strict-origin-when-cross-origin"
+    X-Frame-Options = "DENY"
+    Permissions-Policy = "camera=(), geolocation=(), microphone=(self)"
+    Strict-Transport-Security = "max-age=31536000"

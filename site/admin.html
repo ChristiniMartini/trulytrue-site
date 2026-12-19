@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<title>Orders | Truly True</title>
+<meta name="claude:search" content="Private order area for the Truly True owner: sign in, see paid readings, open a question or voice note, and move each order through new, paid, in progress, delivered or refunded.">
+<meta name="robots" content="noindex, nofollow">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Libre+Bodoni:ital,wght@0,400;0,500;1,400&family=Hanken+Grotesk:wght@300;400;500&family=IBM+Plex+Mono:wght@400&display=swap">
+<link rel="stylesheet" href="assets/css/site.css">
+<link rel="icon" href="assets/favicon.png">
+<style>
+.adm{padding:40px 0 120px}
+.adm h1{font-size:2.6rem;margin:0 0 24px}
+.bar{display:flex;gap:10px;flex-wrap:wrap;margin:0 0 24px}
+.bar button{border:1px solid var(--rule);background:transparent;color:var(--ink);border-radius:999px;padding:0 16px;min-height:40px;font:500 .86rem var(--sans);cursor:pointer}
+.bar button[aria-pressed=true]{background:var(--ink);color:var(--linen)}
+table{width:100%;border-collapse:collapse;font-size:.92rem}
+th,td{text-align:left;padding:14px 10px;border-bottom:1px solid var(--rule);vertical-align:top}
+th{font-weight:500;color:var(--muted);font-size:.8rem}
+tr[data-id]{cursor:pointer}tr[data-id]:hover{background:var(--paper)}
+.pill{display:inline-block;padding:3px 10px;border-radius:999px;font-size:.78rem;background:var(--paper)}
+.pill.paid{background:var(--accent);color:var(--accent-ink)}
+.detail{background:var(--paper);padding:28px;border-radius:4px;margin-top:28px}
+.detail .q{font-family:var(--serif);font-size:1.25rem;white-space:pre-wrap;margin:16px 0 24px}
+.detail .act{display:flex;gap:10px;flex-wrap:wrap;margin-top:20px}
+.detail .btn{min-height:44px;padding:0 18px;font-size:.86rem}
+.login{max-width:420px}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:7em}.stack td::before{content:attr(data-l);float:inline-start;width:6.5em;margin-inline-start:-7em;color:var(--muted)}}
+</style>
+</head>
+<body>
+<div id="hdr"></div>
+<main id="main" class="wrap adm"><div id="app"></div></main>
+<script type="module" src="assets/js/admin.js"></script>
+</body>
+</html>

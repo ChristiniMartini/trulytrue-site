@@ -1,0 +1,266 @@
+{
+  "_readme": "Each reading’s delivery promise is set by \"eta\": use { \"hours\": 48 } or { \"businessDays\": [3, 5] }, and keep \"turnaround\" (the words shown) matching. Edit this file to change prices, availability, copy and images. Prices are in cents (3500 = $35). Save, then redeploy. See README.md.",
+  "business": {
+    "name": "Truly True",
+    "tagline": "Tarot for real life",
+    "email": "christine@trulytrue.com",
+    "currency": "usd",
+    "timezone": "America/Los_Angeles",
+    "weeklyCapacity": 4,
+    "bookingOpen": true,
+    "closedMessage": "Readings are paused for a little while. New openings will be posted on Instagram and TikTok.",
+    "social": [
+      {
+        "label": "Instagram",
+        "url": ""
+      },
+      {
+        "label": "TikTok",
+        "url": ""
+      }
+    ]
+  },
+  "readings": [
+    {
+      "id": "clarity",
+      "enabled": true,
+      "name": "A Little Clarity",
+      "price": 3500,
+      "format": "Written reading",
+      "summary": "A considered written reading for one question, sent to your inbox.",
+      "includes": [
+        "One question, in your own words",
+        "A three-card spread, drawn for you",
+        "A photo of your spread",
+        "A personal written reading of about 250–400 words"
+      ],
+      "turnaround": "48 hours",
+      "eta": {
+        "hours": 48
+      },
+      "delivery": "By email"
+    },
+    {
+      "id": "deeper",
+      "enabled": true,
+      "name": "A Deeper Look",
+      "price": 6500,
+      "format": "Recorded reading",
+      "summary": "More room to explore, spoken in my own voice. Listen whenever you are ready.",
+      "includes": [
+        "One question, in your own words",
+        "A three- to five-card spread, drawn for you",
+        "A photo of your spread",
+        "A private recorded reading"
+      ],
+      "turnaround": "3–5 business days",
+      "eta": {
+        "businessDays": [
+          3,
+          5
+        ]
+      },
+      "delivery": "Private link by email"
+    },
+    {
+      "id": "together",
+      "enabled": false,
+      "name": "Time Together",
+      "price": 12500,
+      "format": "Live session",
+      "summary": "A 30-minute live audio or video reading, with a photo of your spread afterward.",
+      "includes": [
+        "30 minutes, live",
+        "A photo of your spread afterward"
+      ],
+      "turnaround": "By appointment",
+      "delivery": "Live"
+    }
+  ],
+  "form": {
+    "questionMaxChars": 700,
+    "voiceNoteMaxSeconds": 120,
+    "voiceNoteMaxMB": 5
+  },
+  "retention": {
+    "deleteVoiceNoteDaysAfterDelivery": 30,
+    "deleteQuestionDaysAfterDelivery": 180
+  },
+  "images": {
+    "hero": {
+      "src": "",
+      "alt": "Three tarot cards laid on undyed linen in soft morning light",
+      "direction": "Overhead or 30° view. Three cards on undyed linen, window light from the left, one hand entering the frame. Warm, quiet, unstyled."
+    },
+    "spread": {
+      "src": "assets/spread-1536.jpg",
+      "srcset": "assets/spread-900.webp 900w, assets/spread-1536.webp 1536w",
+      "alt": "The Four of Cups, the Hermit and the Star laid side by side on undyed linen",
+      "direction": ""
+    },
+    "hands": {
+      "src": "",
+      "alt": "Hands shuffling a deck of tarot cards",
+      "direction": "Hands mid-shuffle, sleeves rolled, shallow depth of field. No faces, no candles."
+    },
+    "portrait": {
+      "mono": false,
+      "src": "assets/portrait-1200.jpg",
+      "srcset": "assets/portrait-720.webp 720w, assets/portrait-1200.webp 1200w",
+      "alt": "Christine, the reader behind Truly True, smiling in a sunlit room",
+      "direction": ""
+    }
+  },
+  "copy": {
+    "nav": [
+      "Approach",
+      "Readings",
+      "How it works",
+      "Sample",
+      "About",
+      "FAQ"
+    ],
+    "hero": {
+      "kicker": "Tarot for real life",
+      "headline": "A little clarity in a complicated world.",
+      "body": "Tarot readings for the things you’re working through, the questions you can’t quite answer, and the places you feel stuck.",
+      "cta": "Explore readings",
+      "note": "Private, unhurried readings by email.\nNo appointment needed."
+    },
+    "phrase": "Whatever brought you here is worth listening to.",
+    "approach": {
+      "label": "The approach",
+      "headline": "Perspective,\nnot prediction.",
+      "body": [
+        "I don’t read the cards to tell you what will happen, or what someone else is thinking. I read them as a way of looking at your situation from an angle you might not have tried.",
+        "The cards give us images and language for the hard-to-name parts of life. What you do with that is always yours. You don’t need to be spiritual, or even sure about tarot, to find it useful."
+      ],
+      "themes": [
+        "Relationships",
+        "Identity",
+        "Grief",
+        "Boundaries",
+        "Transitions",
+        "Difficult choices"
+      ]
+    },
+    "readings": {
+      "label": "Readings",
+      "headline": "Two ways to begin.",
+      "intro": "Both readings start with one question and a spread drawn just for you. Choose how you’d like to receive it.",
+      "capacityNote": "I take a small number of readings each week so each one gets proper attention.",
+      "live": {
+        "text": "Private, one-on-one readings via Zoom are available by request.",
+        "link": "Get in touch."
+      }
+    },
+    "how": {
+      "label": "How it works",
+      "headline": "Three simple steps.",
+      "steps": [
+        {
+          "title": "Choose a reading",
+          "body": "Written or recorded. Both are private and made for you alone."
+        },
+        {
+          "title": "Share one question",
+          "body": "Type it, or leave a short voice note. Say as much or as little as you like."
+        },
+        {
+          "title": "Receive your reading",
+          "body": "Within 48 hours for a written reading, or 3–5 business days for a recording. Sent privately to your inbox. No appointment, no account."
+        }
+      ]
+    },
+    "sample": {
+      "label": "Sample reading",
+      "disclaimer": "",
+      "question": "Why do I feel lost when nothing is technically wrong?",
+      "cards": [
+        {
+          "name": "Four of Cups",
+          "numeral": "IV",
+          "position": "What’s underneath"
+        },
+        {
+          "name": "The Hermit",
+          "numeral": "IX",
+          "position": "What’s in the way"
+        },
+        {
+          "name": "The Star",
+          "numeral": "XVII",
+          "position": "What might help"
+        }
+      ],
+      "excerpt": [
+        "Well, the Four of Cups feels pretty spot-on for your question. Look at him sitting there with all those cups. He has everything he needs, and yet…",
+        "I get the sense that you’re being a little hard on yourself about how you’re feeling. Almost as though you need something to be demonstrably wrong to justify this feeling of restlessness. You don’t, by the way. And it doesn’t make you ungrateful.",
+        "What’s really interesting to me is the Hermit sitting next to this card. Can I ask you something? When was the last time you were genuinely excited about something in your life?",
+        "I don’t mean happy. I mean that feeling of waking up in the morning with a little anticipation.",
+        "I wonder if you’ve spent so much of your life working toward things that you’ve almost forgotten what it feels like not to be working toward something. And now that some of those things you’ve worked so hard for have become your everyday life, you find yourself missing the pursuit. There can be a little grief in that, I think. Even if you’re exactly where you once hoped you’d be.",
+        "And then there’s The Star. I’m so glad this card is here. There’s something about seeing it after the Hermit that makes me want to ask you what you’re curious about these days. Is there anything you’ve always wanted to explore but quietly talked yourself out of? Something that feels a little indulgent, or impractical, or perhaps even a bit ridiculous?",
+        "I’d pay attention to whatever comes to mind. You don’t need to justify it to anyone, and you certainly don’t need to be good at it.",
+        "You know, looking at these cards together, I don’t think I’d be so quick to call what you’re feeling lost. I wonder if there’s a part of you that’s getting a little restless because she’s not done having adventures yet.",
+        "And I hope you’ll listen to her."
+      ],
+      "audioNote": "A sample recording will be added here.",
+      "showRecording": false
+    },
+    "about": {
+      "label": "About",
+      "headline": "Hello, I’m Christine.",
+      "body": [
+        "I’m a brand designer by trade, and I’ve spent much of my adult life studying the craft of tarot, its symbolism, history and remarkable ability to illuminate the human experience. Both disciplines ask me to pay close attention to what lies beneath the surface.",
+        "Every reading is drawn and interpreted by me, one person at a time. I read for the complicated, ordinary business of being human: the decisions, the endings, the in-betweens. I’m curious about the spiritual side of it, but I’m not here to tell you what to believe.",
+        "If something here feels like it was meant for you, it might be worth asking."
+      ],
+      "signoff": "Christine"
+    },
+    "faq": {
+      "label": "Questions?",
+      "headline": "Good to know.",
+      "items": [
+        {
+          "q": "What kind of question should I ask?",
+          "a": "Open questions work best: “What am I not seeing about this?”, “What would help me move forward with…?”, “What do I need to understand about this ending?” Give as much context as feels comfortable. One question per reading."
+        },
+        {
+          "q": "What shouldn’t I ask?",
+          "a": "I don’t answer questions about medical, legal, financial or mental-health matters, pregnancy, death, or what a specific person is thinking or will do. Tarot can’t predict the future or offer certainty, and I won’t pretend it can. If you’re in crisis, please contact a local emergency service or a crisis line."
+        },
+        {
+          "q": "What’s the difference between written and recorded?",
+          "a": "A Little Clarity is a written reading of about 250–400 words, sent by email with a photo of your three-card spread. A Deeper Look uses three to five cards and is a recording in my own voice, sent as a private link, also with a photo of your spread."
+        },
+        {
+          "q": "When will I receive it?",
+          "a": "A Little Clarity arrives within 48 hours of payment. A Deeper Look arrives within 3–5 business days. I never rush a reading, so there’s no instant delivery. You’ll get an email confirmation straight away with your order details."
+        },
+        {
+          "q": "Do you offer live readings?",
+          "a": "I do occasionally offer private, one-on-one readings over Zoom. If you’d prefer to sit down together and see where the conversation takes us, drop me a note and we can talk about availability and pricing."
+        },
+        {
+          "q": "Is my question private?",
+          "a": "Yes. Your question and any voice note are stored privately, seen only by me, and never shared. They’re deleted after a set period once your reading is delivered. See the Privacy notice for details."
+        },
+        {
+          "q": "Can I get a refund?",
+          "a": "If I haven’t started your reading, you can cancel for a full refund. Once a reading has been delivered it can’t be refunded, though if something went wrong please write to me and I’ll make it right. If I can’t take on your question, I’ll refund you in full."
+        },
+        {
+          "q": "Do I need to believe in tarot?",
+          "a": "Not at all. Plenty of people use the cards simply as a prompt for reflection. Readings are for adults 18 and over."
+        }
+      ]
+    },
+    "closing": {
+      "headline": "You don’t have to believe in magic to be open to possibility.",
+      "cta": "Choose a reading"
+    },
+    "footer": {
+      "scope": "Readings are for adults 18+, offered for reflection and perspective. They are not a substitute for medical, legal, financial or mental-health advice, and no outcome is predicted or guaranteed."
+    }
+  }
+}

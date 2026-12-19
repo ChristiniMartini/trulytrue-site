@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<title>Book a reading | Truly True</title>
+<meta name="claude:search" content="Booking flow for a Truly True tarot reading. Choose a written or recorded reading, add your name, email and one question by text or voice note, then review and continue to secure checkout. Calm editorial step-by-step form.">
+<meta name="description" content="Book a private tarot reading from Truly True. One question, a spread drawn for you, delivered privately by email.">
+<meta name="robots" content="noindex">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Libre+Bodoni:ital,wght@0,400;0,500;1,400&family=Hanken+Grotesk:wght@300;400;500&family=IBM+Plex+Mono:wght@400&display=swap">
+<link rel="stylesheet" href="assets/css/site.css">
+<link rel="icon" href="assets/favicon.png">
+</head>
+<body>
+<div id="hdr"></div>
+<main id="main" class="flow"><div class="wrap">
+  <div>
+    <h1>Book a reading</h1>
+    <p class="intro">Four short steps. You’ll see everything before you pay, and nothing is charged until you finish at secure checkout.</p>
+    <ol class="prog" id="prog" aria-label="Booking progress">
+      <li>Reading</li><li>Your details</li><li>Your question</li><li>Review</li>
+    </ol>
+
+    <form id="f" novalidate>
+      <!-- spam traps: real people never see or fill these -->
+      <div class="hp" aria-hidden="true"><label for="website">Website</label><input type="text" id="website" name="website" tabindex="-1" autocomplete="off"></div>
+
+      <section class="step" data-step="0" aria-labelledby="s0">
+        <h2 id="s0" tabindex="-1">Choose your reading</h2>
+        <p class="hint">Both begin with one question and a spread drawn just for you.</p>
+        <fieldset><legend class="sr">Reading</legend><div class="choice" id="choices"></div></fieldset>
+        <p class="err" id="e-reading" role="alert"></p>
+      </section>
+
+      <section class="step" data-step="1" aria-labelledby="s1" hidden>
+        <h2 id="s1" tabindex="-1">A little about you</h2>
+        <p class="hint">Just enough to send your reading. No account needed.</p>
+        <div class="field"><label for="name">First name, or what you’d like to be called</label>
+          <input type="text" id="name" name="name" autocomplete="given-name" maxlength="60" required aria-describedby="e-name"><p class="err" id="e-name"></p></div>
+        <div class="field"><label for="email">Email</label>
+          <input type="email" id="email" name="email" autocomplete="email" inputmode="email" maxlength="200" required aria-describedby="h-email e-email">
+          <p class="help" id="h-email">Your confirmation and your reading will be sent here.</p><p class="err" id="e-email"></p></div>
+      </section>
+
+      <section class="step" data-step="2" aria-labelledby="s2" hidden>
+        <h2 id="s2" tabindex="-1">Your question</h2>
+        <p class="hint">Open questions work best, like “What am I not seeing about…?” or “What would help me with…?”. Share whatever context feels comfortable. Please don’t ask about health, legal or money matters, or what someone else is thinking.</p>
+        <div class="tabs" role="group" aria-label="How would you like to ask?">
+          <button type="button" id="t-write" aria-pressed="true">Write it</button>
+          <button type="button" id="t-voice" aria-pressed="false">Leave a voice note</button>
+        </div>
+        <div class="field" id="w-write"><label for="question">Your question <span class="count" id="count"></span></label>
+          <textarea id="question" name="question" aria-describedby="e-question"></textarea><p class="err" id="e-question"></p></div>
+        <div class="field" id="w-voice" hidden>
+          <span class="lbl">Voice note <span class="count" id="vlimit"></span></span>
+          <div class="voice">
+            <div class="row" id="rec-row"><button type="button" class="rec" id="rec" aria-label="Start recording"><i></i></button><span id="rec-status">Record up to two minutes, or upload a file.</span></div>
+            <div class="row"><label class="btn ghost" for="vfile" style="min-height:44px">Upload audio</label><input type="file" id="vfile" accept="audio/mpeg,audio/mp4,audio/x-m4a,audio/wav,audio/webm,audio/ogg" class="sr"></div>
+            <audio id="vplay" controls hidden></audio>
+            <button type="button" class="link" id="vclear" hidden>Remove voice note</button>
+          </div>
+          <p class="help">Your voice note is stored privately and only heard by me. Add a line of text too if you like.</p>
+          <p class="err" id="e-voice"></p>
+        </div>
+      </section>
+
+      <section class="step" data-step="3" aria-labelledby="s3" hidden>
+        <h2 id="s3" tabindex="-1">Review and confirm</h2>
+        <p class="hint">Check everything looks right. You can change any of it.</p>
+        <dl class="review" id="review"></dl>
+        <label class="check"><input type="checkbox" id="c-scope" name="consentScope" required>
+          <span>I’m 18 or older. I understand this reading offers reflection and perspective, does not predict outcomes, and isn’t a substitute for medical, legal, financial or mental-health advice.</span></label>
+        <label class="check"><input type="checkbox" id="c-privacy" name="consentPrivacy" required>
+          <span>I’ve read the <a href="privacy.html" target="_blank">Privacy notice</a> and <a href="terms.html" target="_blank">Terms and refunds</a>.</span></label>
+        <p class="err" id="e-consent" role="alert"></p>
+        <div id="ts" style="margin:0 0 20px"></div>
+        <div class="notice" id="demo-notice" hidden><p><b>This is a prototype.</b> Secure checkout isn’t connected yet, so this button won’t take a payment or send any email. It will show you a preview of the confirmation screen instead.</p></div>
+        <p class="err" id="e-submit" role="alert"></p>
+      </section>
+
+      <div class="actions">
+        <button type="button" class="link" id="back" hidden>Back</button>
+        <span></span>
+        <button type="submit" class="btn" id="next">Continue</button>
+      </div>
+    </form>
+  </div>
+
+  <aside class="aside" id="aside" aria-live="polite"></aside>
+</div></main>
+<div id="ftr"></div>
+<script type="module" src="assets/js/book.js"></script>
+</body>
+</html>

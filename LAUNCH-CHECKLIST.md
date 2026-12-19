@@ -1,0 +1,49 @@
+# Launch checklist
+
+Tick these in order. Nothing here changes your domain or email until you choose to.
+
+## Decisions (see DECISIONS.md)
+- [x] Stripe account created; business described openly as tarot readings for reflection (Christine, 18 Dec 2026). No separate written confirmation sought; watch for any review request from Stripe during activation.
+- [ ] Prices, names and weekly capacity approved in `site.json`
+- [ ] AI disclosure decided and added to the Privacy notice
+- [ ] Privacy notice and Terms reviewed (ideally by a lawyer) and dated
+- [ ] About copy, name and portrait approved
+- [ ] Final photography shot and added; placeholder captions gone
+- [ ] Sample reading text approved; sample recording added or the player removed
+
+## Accounts and configuration
+- [ ] Netlify site created from the repository
+- [ ] Stripe account verified, business description says "personal tarot readings for reflection, delivered digitally"
+- [ ] Stripe webhook added with the four events; signing secret saved
+- [ ] Resend account, sending subdomain verified (e.g. `orders.trulytrue.com`)
+- [ ] All variables from `.env.example` set in Netlify
+- [ ] Order area sign-in works at `/admin.html`
+- [ ] Social links added in `site.json` once accounts exist
+- [ ] Social preview image (`site/assets/social-preview.jpg`, 1200×630) replaced with a designed version
+
+## Checkout testing (Stripe test mode)
+- [ ] Written reading: book → pay with test card 4242 4242 4242 4242 → confirmation page shows "Payment received"
+- [ ] Customer confirmation email arrives, shows order and dates, contains no question text
+- [ ] Owner notice arrives at christine@trulytrue.com and links to the order
+- [ ] Recorded reading with an uploaded voice note: plays in the order area
+- [ ] Recorded on a phone in Safari and Chrome: voice note records, plays back, uploads
+- [ ] Declined card (4000 0000 0000 0002) leaves the order unpaid and sends no emails
+- [ ] Abandon checkout: order disappears after 2 days
+- [ ] Refund in Stripe: order shows "Refunded"
+- [ ] Fill capacity: fifth booking in a week is politely refused before payment
+- [ ] `"bookingOpen": false` shows the paused message
+- [ ] Switch to live keys and make one real $35 purchase, then refund it
+
+## Domain (only with your explicit go-ahead)
+- [ ] Add TrulyTrue.com in Netlify and follow its DNS instructions
+- [ ] Confirm Microsoft 365 MX, SPF, DKIM and autodiscover records are untouched
+- [ ] HTTPS certificate active; `www` redirects to the main domain
+- [ ] `SITE_URL` set to `https://trulytrue.com`
+
+## Accessibility and quality
+- [ ] Whole booking flow possible with keyboard only; focus always visible
+- [ ] VoiceOver (iPhone) reads each step, error and checkbox sensibly
+- [ ] Text contrast checked on any new colours
+- [ ] Every real photo has meaningful alt text in `site.json`
+- [ ] Pages load quickly on a phone on mobile data (Lighthouse, aim for 90+)
+- [ ] Tested on iPhone Safari, Android Chrome, and the in-app browsers of Instagram and TikTok
