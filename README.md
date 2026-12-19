@@ -39,7 +39,7 @@ Photography: any empty `src` shows a soft placeholder with the art-direction not
 2. **Netlify:** create a site from the repository. No build command is needed; the publish folder is `site`.
 3. **Stripe** (or another provider, see "Payments" below): create an account, stay in **test mode**, and copy the secret key. Add a webhook endpoint `https://YOUR-SITE/api/payment-webhook` listening for `checkout.session.completed`, `checkout.session.async_payment_succeeded`, `checkout.session.expired` and `charge.refunded`; copy its signing secret.
 4. **Resend** (email): create an account, verify a sending subdomain such as `orders.trulytrue.com`. This adds a few DNS records. Ask before changing anything that touches your Microsoft 365 mail records; a separate subdomain avoids that.
-5. **Environment variables:** in Netlify → Site configuration → Environment variables, add everything in `.env.example`. Choose a long `ADMIN_PASSWORD` and a random 64-character `SESSION_SECRET`.
+5. **Environment variables:** in Netlify, open the app → Manage → Keys and secrets (older dashboards: Site configuration → Environment variables), add everything in `.env.example`. Choose a long `ADMIN_PASSWORD` and a random 64-character `SESSION_SECRET`.
 6. Redeploy. The blue "prototype" banner disappears once checkout is configured.
 7. Work through `LAUNCH-CHECKLIST.md` with Stripe in test mode before switching to live keys.
 
