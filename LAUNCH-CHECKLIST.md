@@ -4,6 +4,7 @@ Tick these in order. Nothing here changes your domain or email until you choose 
 
 ## Decisions (see DECISIONS.md)
 - [x] Stripe account created; business described openly as tarot readings for reflection (Christine, 18 Dec 2026). No separate written confirmation sought; watch for any review request from Stripe during activation.
+- [ ] Decide on Netlify plan: the free plan shows a “Powered by Netlify” badge on every page; a paid plan removes it
 - [ ] Prices, names and weekly capacity approved in `site.json`
 - [ ] AI disclosure decided and added to the Privacy notice
 - [ ] Privacy notice and Terms reviewed (ideally by a lawyer) and dated
