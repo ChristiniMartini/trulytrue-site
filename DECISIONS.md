@@ -15,7 +15,7 @@
 ## Needs your decision before launch
 
 1. **Payment provider eligibility.** Stripe's published list prohibits "psychic services and fortune tellers" only in Japan, Mexico and Thailand, and doesn't name tarot elsewhere. PayPal's Acceptable Use Policy doesn't mention it. Neither is a guarantee. **Settled 18 Dec 2026:** the Stripe account description names tarot openly, so no separate written confirmation is needed. Watch for any review request from Stripe.
-2. **AI disclosure.** The brief asks for truthful disclosure if AI is used in fulfilling readings. **Settled 22 Dec 2026:** Christine may use AI to proofread or polish her own writing, never to interpret cards or create readings. Stated in the Privacy notice; an FAQ or About line is optional.
+2. **AI disclosure.** The brief asks for truthful disclosure if AI is used in fulfilling readings. **Settled 22 Dec 2026:** Privacy notice says “I may use AI tools to transcribe audio or proofread.” Check FAQ privacy answer and voice-note help text agree.
 3. **Your name on the site.** About now opens "Hello, I'm Christine." with your portrait, per your note. Confirm you're happy with your first name and photo being public, given that the videos may stay faceless.
 4. **About copy.** Drafted from the brief only. No credentials or years are claimed. Please rewrite in your own words.
 5. **Refund policy.** Drafted as full refund before you start, no refund after delivery, full refund if you decline a question.
