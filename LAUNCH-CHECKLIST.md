@@ -7,7 +7,7 @@ Tick these in order. Nothing here changes your domain or email until you choose 
 - [ ] Decide on Netlify plan: the free plan shows a “Powered by Netlify” badge on every page; a paid plan removes it
 - [ ] Launch day: remove the "PRE-LAUNCH ONLY" noindex block from netlify.toml so search engines can find the site
 - [ ] Prices, names and weekly capacity approved in `site.json`
-- [x] AI disclosure decided and added to the Privacy notice (22 Dec 2026: “I may use AI tools to transcribe audio or proofread.”)
+- [ ] AI disclosure deferred (22 Dec 2026). Before any customer question, voice note or reading goes into an AI tool: add the AI line to the Privacy notice, list OpenAI under “Who else handles it”, and update the FAQ privacy answer and voice-note help text (wording in DECISIONS.md)
 - [ ] Privacy notice and Terms reviewed (ideally by a lawyer) and dated
 - [ ] About copy, name and portrait approved
 - [ ] Final photography shot and added; placeholder captions gone
