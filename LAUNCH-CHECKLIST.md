@@ -7,7 +7,7 @@ Tick these in order. Nothing here changes your domain or email until you choose 
 - [ ] Decide on Netlify plan: the free plan shows a “Powered by Netlify” badge on every page; a paid plan removes it
 - [ ] Launch day: remove the "PRE-LAUNCH ONLY" noindex block from netlify.toml so search engines can find the site
 - [ ] Prices, names and weekly capacity approved in `site.json`
-- [ ] AI disclosure decided and added to the Privacy notice
+- [x] AI disclosure decided and added to the Privacy notice (22 Dec 2026: AI only to proofread/polish Christine’s own writing, never for readings)
 - [ ] Privacy notice and Terms reviewed (ideally by a lawyer) and dated
 - [ ] About copy, name and portrait approved
 - [ ] Final photography shot and added; placeholder captions gone
