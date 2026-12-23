@@ -32,15 +32,11 @@ import { loadSite, loadMode, esc, money, photo, chrome, reveal } from './common.
     </article>`).join('');
 
   /* availability: the server is the source of truth; the demo shows the configured weekly number */
-  const W = ['no','one','two','three','four','five','six','seven','eight','nine','ten','eleven','twelve'];
-  const word = n => W[n] ?? String(n);
   let capText = `${c.readings.capacityNote}`;
   if (!open) capText = site.business.closedMessage;
   else if (mode.live && typeof mode.remaining === 'number') {
-    capText = mode.remaining > 0
-      ? `${c.readings.capacityNote} ${word(mode.remaining)[0].toUpperCase() + word(mode.remaining).slice(1)} of ${word(site.business.weeklyCapacity)} still open this week.`
-      : `This week’s readings are taken. Booking reopens ${esc(mode.reopens || 'next week')}.`;
-  } else capText += ` Currently ${word(site.business.weeklyCapacity)} a week.`;
+    if (mode.remaining <= 0) capText = `This week’s readings are taken. Booking reopens ${mode.reopens || 'next week'}.`;
+  }
   $('cap').textContent = capText;
   const lv = c.readings.live;
   if (lv && lv.text) $('live').innerHTML = `${esc(lv.text)} <a href="mailto:${esc(site.business.email)}?subject=${encodeURIComponent('Live reading')}">${esc(lv.link || 'Get in touch.')}</a>`;
