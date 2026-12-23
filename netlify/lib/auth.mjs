@@ -4,7 +4,7 @@ import { hmac, safeEq, sha256 } from './util.mjs';
 const HOURS = 12;
 export const adminReady = () => env('ADMIN_PASSWORD').length >= 12 && env('SESSION_SECRET').length >= 32;
 export function login(password) {
-  if (!adminReady() || !safeEq(sha256(password || ''), sha256(env('ADMIN_PASSWORD')))) return null;
+  if (!adminReady() || !safeEq(sha256(String(password || '').trim()), sha256(String(env('ADMIN_PASSWORD') || '').trim()))) return null;
   const payload = Buffer.from(JSON.stringify({ exp: Date.now() + HOURS * 36e5 })).toString('base64url');
   return `${payload}.${hmac(env('SESSION_SECRET'), payload)}`;
 }
