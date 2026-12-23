@@ -144,7 +144,7 @@ import { loadSite, loadMode, esc, money, chrome } from './common.js';
             <label class="btn ghost dv-pick">${d.photo ? 'Replace photo' : 'Choose photo'}<input type="file" accept="image/*" id="dv-photo" hidden></label>
             <p class="dv-st" id="dv-pst" role="status"></p></div>
           ${recorded ? `<div class="dv-item"><p class="dv-h">Recording</p>
-            ${d.audio?.complete ? `<audio id="dv-au" controls preload="none" style="width:100%"></audio><p class="dv-meta">${esc(d.audio.name || 'Recording')} · ${mb(d.audio.size)} · <button type="button" class="lnk" id="dv-rma">Remove</button></p>` : d.audio ? '<p class="dv-meta">Upload didn’t finish. Please choose the file again.</p>' : '<p class="dv-meta">None yet. A voice memo (M4A) from your phone is perfect.</p>'}
+            ${d.audio?.complete ? `<button type="button" class="btn ghost" id="dv-listen" style="min-height:44px">Listen</button><audio id="dv-au" controls hidden style="width:100%"></audio><p class="dv-meta">${esc(d.audio.name || 'Recording')} · ${mb(d.audio.size)} · <button type="button" class="lnk" id="dv-rma">Remove</button></p>` : d.audio ? '<p class="dv-meta">Upload didn’t finish. Please choose the file again.</p>' : '<p class="dv-meta">None yet. A voice memo (M4A) from your phone is perfect.</p>'}
             <label class="btn ghost dv-pick">${d.audio?.complete ? 'Replace recording' : 'Choose recording'}<input type="file" accept="audio/*,.m4a,.mp3,.wav" id="dv-audio" hidden></label>
             <div class="dv-bar" hidden id="dv-bar"><i id="dv-fill"></i></div><p class="dv-st" id="dv-ast" role="status"></p></div>` : ''}
         </div>
@@ -166,8 +166,12 @@ import { loadSite, loadMode, esc, money, chrome } from './common.js';
     function wire() {
       const msg = t => { document.getElementById('dv-msg').textContent = t; };
       if (d.photo) fileUrl(o.id, 'photo', d.photo.size, d.photo.type).then(u => { const i = document.getElementById('dv-img'); if (i) i.src = u; }).catch(() => {});
-      const au = document.getElementById('dv-au');
-      if (au) au.addEventListener('play', async function once() { au.removeEventListener('play', once); if (!au.dataset.ok) { au.pause(); au.dataset.ok = 1; au.src = await fileUrl(o.id, 'audio', d.audio.size, d.audio.type); au.play(); } });
+      const au = document.getElementById('dv-au'), li = document.getElementById('dv-listen');
+      if (au && li) li.onclick = async () => {
+        li.disabled = true; li.textContent = 'Loading…';
+        try { au.src = await fileUrl(o.id, 'audio', d.audio.size, d.audio.type); li.remove(); au.hidden = false; au.play().catch(() => {}); }
+        catch { li.disabled = false; li.textContent = 'Couldn’t load. Try again'; }
+      };
 
       document.getElementById('dv-photo').onchange = async e => {
         const f = e.target.files[0]; if (!f) return; const st = document.getElementById('dv-pst');
