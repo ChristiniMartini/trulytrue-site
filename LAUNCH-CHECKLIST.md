@@ -39,7 +39,7 @@ Tick these in order. Nothing here changes your domain or email until you choose 
 - [ ] Fill capacity: fifth booking in a week is politely refused before payment
 - [ ] `"bookingOpen": false` shows the paused message
 - [x] Live secret key (Live app only), live webhook "Truly True Site" (4 events, https://trulytrue.com/api/payment-webhook) and its signing secret set 22 Dec 2026
-- [ ] Make one real $35 purchase, then refund it
+- [x] One real $35 purchase (TT-GRGDWSWB) and refund, 22 Dec 2026: payment, both emails and refund worked
 
 ## Domain (only with your explicit go-ahead)
 - [x] Add TrulyTrue.com in Netlify and follow its DNS instructions (22 Dec 2026: GoDaddy A @ → 75.2.60.5, CNAME www → trulytrue-site.netlify.app)
