@@ -68,11 +68,11 @@ import { loadSite, loadMode, esc, money, etaFor, chrome } from './common.js';
     if (!okTypes.includes(type)) return $('e-voice').textContent = 'Please use an MP3, M4A, WAV, WebM or OGG audio file.';
     if (blob.size > lim.voiceNoteMaxMB * 1024 * 1024) return $('e-voice').textContent = `That file is over ${lim.voiceNoteMaxMB} MB. A shorter note will work.`;
     const url = URL.createObjectURL(blob), a = $('vplay');
-    a.src = url; a.hidden = false; $('vclear').hidden = false;
+    a.src = url; a.hidden = false; $('vclear').hidden = false; $('vfile').parentElement.hidden = true;
     a.onloadedmetadata = () => { if (isFinite(a.duration) && a.duration > lim.voiceNoteMaxSeconds + 2) { clearVoice(); $('e-voice').textContent = `Please keep your voice note under ${Math.round(lim.voiceNoteMaxSeconds / 60)} minutes.`; } };
     voice = { blob, name: name || 'voice-note' };
   }
-  function clearVoice() { voice = null; $('vplay').hidden = true; $('vplay').removeAttribute('src'); $('vclear').hidden = true; $('vfile').value = ''; }
+  function clearVoice() { voice = null; $('vplay').hidden = true; $('vplay').removeAttribute('src'); $('vclear').hidden = true; $('vfile').value = ''; $('vfile').parentElement.hidden = false; }
   $('vfile').onchange = e => e.target.files[0] && setVoice(e.target.files[0], e.target.files[0].name);
   $('vclear').onclick = clearVoice;
 
