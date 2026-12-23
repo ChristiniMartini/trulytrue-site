@@ -24,4 +24,4 @@
 8. **Capacity display.** Shows how many places are open this week once live (e.g. "3 of 4 still open"). It's factual, but you may prefer to say nothing until the week is full.
 9. **Sample reading.** The question and excerpt are invented for illustration and labelled as such. Replace them with a reading you write, and record the sample audio, or remove the player.
 10. **Delivery of recorded readings.** v1 assumes you send a private link from your own storage. A built-in secure delivery link can be added later.
-11. **Policies.** Privacy and Terms are drafts for review, not legal advice. Some US cities and states have rules on selling "fortune telling"; check yours.
+11. **Policies.** Privacy and Terms are drafts for review, not legal advice. Some US cities and states have rules on selling "fortune telling"; check yours. **22 Dec 2026:** Christine approved both pages as written and dated them; no attorney review. Draft banners removed; the pages make no claim of legal review.

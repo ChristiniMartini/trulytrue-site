@@ -8,7 +8,7 @@ Tick these in order. Nothing here changes your domain or email until you choose 
 - [ ] Launch day: remove the "PRE-LAUNCH ONLY" noindex block from netlify.toml so search engines can find the site
 - [ ] Prices, names and weekly capacity approved in `site.json`
 - [ ] AI disclosure deferred (22 Dec 2026). Before any customer question, voice note or reading goes into an AI tool: add the AI line to the Privacy notice, list OpenAI under “Who else handles it”, and update the FAQ privacy answer and voice-note help text (wording in DECISIONS.md)
-- [ ] Privacy notice and Terms reviewed (ideally by a lawyer) and dated
+- [x] Privacy notice and Terms approved by Christine and dated 22 Dec 2026 (no attorney review)
 - [ ] Optional: add a PO box to Privacy and Terms once Christine has one. Never use her home address on the site or in emails
 - [ ] About copy, name and portrait approved
 - [ ] Final photography shot and added; placeholder captions gone
