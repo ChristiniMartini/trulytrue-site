@@ -41,3 +41,13 @@ test('reading-ready email escapes names and links the private page', () => {
   assert.ok(html.includes('reading.html?order=TT-ABCDEFGH&amp;t=abc'));
   assert.ok(html.includes('March 22, 2027') && html.includes('A photo of your spread') && html.includes('download the recording'));
 });
+
+import { toCsv, EMAIL_RE, keyFor } from '../netlify/lib/subscribers.mjs';
+test('mailing list csv is safe and quoted', () => {
+  const csv = toCsv([{ email: 'a@b.co', name: '=HYPERLINK("x")', source: 'footer', at: '2026-12-23T00:00:00Z' }, { email: 'c@d.co', name: 'Ann, Jr', source: 'booking', at: 'x' }]);
+  assert.ok(csv.startsWith('email,first_name,source,signed_up\n'));
+  assert.ok(csv.includes(`"'=HYPERLINK(""x"")"`));
+  assert.ok(csv.includes('"Ann, Jr"'));
+  assert.ok(EMAIL_RE.test('x@y.com') && !EMAIL_RE.test('nope'));
+  assert.equal(keyFor(' A@B.Co '), 'a@b.co');
+});

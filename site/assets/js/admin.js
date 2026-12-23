@@ -38,13 +38,38 @@ import { loadSite, loadMode, esc, money, chrome } from './common.js';
     const rows = orders.filter(f);
     app.innerHTML = `<h1>Orders</h1>
       <div class="bar" role="group" aria-label="Filter">${[['open', 'To do'], ['done', 'Finished'], ['all', 'Everything']].map(([k, l]) => `<button type="button" data-f="${k}" aria-pressed="${k === filter}">${l} (${orders.filter({ open: o => ['paid', 'in_progress'].includes(o.status), done: o => ['delivered', 'refunded'].includes(o.status), all: () => true }[k]).length})</button>`).join('')}
-        <button type="button" id="out" style="margin-left:auto">Sign out</button></div>
+        <button type="button" id="ml" style="margin-left:auto">Mailing list</button><button type="button" id="out">Sign out</button></div>
       ${rows.length ? `<table class="stack"><thead><tr><th>Order</th><th>Reading</th><th>Name</th><th>Status</th><th>Due</th></tr></thead><tbody>
       ${rows.map(o => `<tr data-id="${esc(o.id)}" tabindex="0"><td data-l="Order">${esc(o.id)}</td><td data-l="Reading">${esc(name(o.reading))}${o.hasVoice ? ' · voice' : ''}</td><td data-l="Name">${esc(o.name)}</td><td data-l="Status"><span class="pill ${esc(o.status)}">${esc(LABEL[o.status] || o.status)}</span></td><td data-l="Due">${esc(o.due ? new Date(o.due).toLocaleString('en-US', { weekday: 'short', month: 'short', day: 'numeric', hour: 'numeric', minute: '2-digit' }) : '')}</td></tr>`).join('')}
       </tbody></table>` : '<p style="color:var(--muted)">Nothing here.</p>'}<div id="det"></div>`;
     app.querySelectorAll('[data-f]').forEach(b => b.onclick = () => { filter = b.dataset.f; list(); });
     app.querySelectorAll('tr[data-id]').forEach(tr => { tr.onclick = () => open(tr.dataset.id); tr.onkeydown = e => e.key === 'Enter' && open(tr.dataset.id); });
+    document.getElementById('ml').onclick = mailingList;
     document.getElementById('out').onclick = () => { sessionStorage.removeItem('tt-admin'); tok = ''; signIn(); };
+  }
+
+  async function mailingList() {
+    const d = document.getElementById('det'); if (!d) return;
+    const { count, list } = await api('/api/admin/subscribers');
+    d.innerHTML = `<div class="detail" tabindex="-1" id="dbox">
+      <p class="label" style="margin-bottom:10px">Truly True Things</p>
+      <h2 style="font-size:2rem">Mailing list, ${count} ${count === 1 ? 'person' : 'people'}</h2>
+      <p style="margin:6px 0 20px;color:var(--muted)">People who signed up in the footer or ticked the box while booking. Download the list to import it into your newsletter tool.</p>
+      <div class="row" style="gap:12px;margin-bottom:24px"><button type="button" class="btn" id="mlcsv">Download list (CSV)</button></div>
+      ${list.length ? `<table class="stack"><thead><tr><th>Email</th><th>Name</th><th>From</th><th>Signed up</th><th></th></tr></thead><tbody>
+      ${list.map(s => `<tr><td data-l="Email">${esc(s.email)}</td><td data-l="Name">${esc(s.name || '')}</td><td data-l="From">${esc(s.source === 'booking' ? 'Booking' : 'Footer')}</td><td data-l="Signed up">${esc(new Date(s.at).toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' }))}</td><td><button type="button" class="link" data-rm="${esc(s.email)}">Remove</button></td></tr>`).join('')}
+      </tbody></table>` : '<p style="color:var(--muted)">No one yet.</p>'}</div>`;
+    document.getElementById('dbox').focus();
+    document.getElementById('mlcsv').onclick = async () => {
+      const r = await fetch('/api/admin/subscribers?format=csv', { headers: { authorization: `Bearer ${tok}` } });
+      if (!r.ok) return;
+      const a = Object.assign(document.createElement('a'), { href: URL.createObjectURL(await r.blob()), download: 'truly-true-things.csv' });
+      document.body.append(a); a.click(); a.remove();
+    };
+    d.querySelectorAll('[data-rm]').forEach(b => b.onclick = async () => {
+      if (b.dataset.sure !== '1') { b.dataset.sure = '1'; b.textContent = 'Click again to remove'; return; }
+      await api('/api/admin/subscribers', { method: 'DELETE', body: JSON.stringify({ email: b.dataset.rm }) }); mailingList();
+    });
   }
 
   async function open(id) {

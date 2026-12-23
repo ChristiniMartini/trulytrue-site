@@ -102,7 +102,10 @@ export function header(site, { home = true } = {}) {
 export function footer(site) {
   const b = site.business;
   const soc = b.social.map(s => s.url ? `<li><a href="${esc(s.url)}" rel="me noopener">${esc(s.label)}</a></li>` : `<li class="soon">${esc(s.label)} <span>(coming soon)</span></li>`).join('');
-  return `<footer><div class="wrap"><div class="grid">
+  const nl = site.copy.newsletter;
+  return `<footer><div class="wrap">${nl ? `<form class="nl" id="nl" novalidate>
+    <div><h4>${esc(nl.title)}</h4><p>${esc(nl.line)}</p></div>
+    <div><div class="nl-row"><label class="sr" for="nl-e">Email address</label><input id="nl-e" type="email" autocomplete="email" placeholder="Your email" required><input type="text" name="website" id="nl-w" class="sr" tabindex="-1" autocomplete="off" aria-hidden="true"><button type="submit">${esc(nl.button)}</button></div><p class="nl-msg" id="nl-m" role="status"></p></div></form>` : ''}<div class="grid">
     <div>${logo()}<p>${esc(b.tagline)}.<br> <a href="mailto:${esc(b.email)}">${esc(b.email)}</a></p></div>
     <div><h4>Follow</h4><ul>${soc}</ul></div>
     <div><h4>Small print</h4><ul><li><a href="privacy.html">Privacy notice</a></li><li><a href="terms.html">Terms and refunds</a></li><li><a href="mailto:${esc(b.email)}">Contact</a></li></ul></div>
@@ -113,6 +116,20 @@ export function footer(site) {
 export function chrome(site, mode, opts) {
   document.getElementById('hdr').innerHTML = header(site, opts);
   document.getElementById('ftr').innerHTML = footer(site);
+  const nf = document.getElementById('nl');
+  if (nf) nf.addEventListener('submit', async e => {
+    e.preventDefault();
+    const m = document.getElementById('nl-m'), em = document.getElementById('nl-e').value.trim(), btn = nf.querySelector('button');
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(em)) { m.textContent = 'Please check your email address.'; return; }
+    if (!mode.server) { m.textContent = site.copy.newsletter.thanks; return; }
+    btn.disabled = true;
+    try {
+      const r = await fetch('/api/subscribe', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ email: em, website: document.getElementById('nl-w').value }) });
+      const j = await r.json().catch(() => ({}));
+      if (!r.ok) throw new Error(j.error || 'That didn’t go through. Please try again.');
+      nf.querySelector('.nl-row').remove(); m.textContent = site.copy.newsletter.thanks;
+    } catch (x) { m.textContent = x.message; btn.disabled = false; }
+  });
   if (!mode.live) document.getElementById('demo').hidden = false;
   const top = document.querySelector('.top'), mb = document.getElementById('menu'), dr = document.getElementById('drawer');
   mb.onclick = () => { const o = mb.getAttribute('aria-expanded') !== 'true'; mb.setAttribute('aria-expanded', o); mb.textContent = o ? 'Close' : 'Menu'; dr.hidden = !o; };

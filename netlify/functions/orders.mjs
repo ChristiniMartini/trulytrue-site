@@ -57,6 +57,7 @@ export default async (req, context) => {
     hasVoice: !!voice, voiceType: voice?.kind || null,
     status: 'new', createdAt: now.toISOString(), ...(({ text, due }) => ({ eta: text, due: due.toISOString() }))(etaFor(r, now, site.business.timezone)),
     consent: { scope: true, privacy: true, at: now.toISOString(), policyVersion: POLICY_VERSION },
+    newsletter: field('newsletter') === 'yes',
     history: [{ status: 'new', at: now.toISOString() }]
   };
   if (voice) await putAudio(order.id, voice.buf, voice.kind);

@@ -4,6 +4,7 @@ import { provider } from '../lib/payments/index.mjs';
 import { getOrder, putOrder, setRef, findByRef } from '../lib/store.mjs';
 import { customerConfirmation, ownerNotice } from '../lib/email.mjs';
 import { token, sha256, etaFor } from '../lib/util.mjs';
+import { addSubscriber } from '../lib/subscribers.mjs';
 
 const mark = (o, status) => { o.status = status; o[`${status === 'in_progress' ? 'started' : status}At`] = new Date().toISOString(); o.history.push({ status, at: new Date().toISOString() }); };
 
@@ -30,6 +31,7 @@ export default async req => {
     const r = reading(o.reading) || site.readings.find(x => x.id === o.reading);
     await customerConfirmation(o, r, `${siteUrl()}/thanks.html?order=${o.id}&t=${t}`);
     await ownerNotice(o, r);
+    if (o.newsletter) await addSubscriber({ email: o.email, name: o.name, source: 'booking' }).catch(e => console.warn('newsletter add failed:', e.message));
   } else if (ev.type === 'expired' && o.status === 'new') {
     mark(o, 'expired'); await putOrder(o);
   } else if (ev.type === 'refunded' && o.status !== 'refunded') {

@@ -149,6 +149,7 @@ import { loadSite, loadMode, esc, money, etaFor, chrome } from './common.js';
     const fd = new FormData();
     fd.set('reading', sel().id); fd.set('name', $('name').value.trim()); fd.set('email', $('email').value.trim());
     fd.set('question', q.value.trim()); fd.set('consentScope', 'yes'); fd.set('consentPrivacy', 'yes');
+    if ($('c-news')?.checked) fd.set('newsletter', 'yes');
     fd.set('website', $('website').value); fd.set('elapsed', String(Date.now() - startedAt));
     if (mode_ === 'voice' && voice) fd.set('voice', voice.blob, voice.name);
     if (mode.turnstileSiteKey && window.turnstile) fd.set('cf-turnstile-response', window.turnstile.getResponse() || '');

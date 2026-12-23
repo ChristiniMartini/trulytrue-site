@@ -216,6 +216,18 @@ section.s.how{padding-top:clamp(56px,6vw,88px)}
 /* footer */
 footer{background:var(--black);color:var(--white);padding:clamp(64px,8vw,104px) 0 40px;font-size:.9rem}
 footer .logo-ink{display:none!important}footer .logo-ivory{display:block!important}
+footer .nl{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:40px;align-items:end;padding-bottom:56px;margin-bottom:56px;border-bottom:1px solid #2e2d2a}
+footer .nl p{margin:0;max-width:44ch;font-size:1rem}
+footer .nl-row{display:flex;border:1px solid #6d6a64}
+footer .nl-row input[type=email]{flex:1;min-width:0;min-height:54px;padding:0 18px;background:transparent;border:0;color:var(--white);font:inherit;font-size:1rem;border-radius:0}
+footer .nl-row input::placeholder{color:#8d8a84}
+footer .nl-row input:focus{outline:none}
+footer .nl-row:focus-within{border-color:var(--white)}
+footer .nl-row button{min-height:54px;padding:0 28px;border:0;border-left:1px solid #6d6a64;background:var(--white);color:var(--black);font:400 .88rem/1 var(--mono);letter-spacing:.16em;text-transform:uppercase;cursor:pointer;border-radius:0}
+footer .nl-row button:hover{background:transparent;color:var(--white)}
+footer .nl-msg{margin:12px 0 0!important;color:var(--white);font-size:1rem}
+footer .nl-msg:empty{display:none}
+@media (max-width:760px){footer .nl{grid-template-columns:1fr;gap:24px}}
 footer .grid{display:grid;grid-template-columns:minmax(0,1.4fr) repeat(2,minmax(0,.6fr));gap:40px;padding-bottom:56px;border-bottom:1px solid #2e2d2a}
 footer h4{color:#8d8a84;margin:0 0 20px;font-weight:400}
 footer ul{list-style:none;margin:0;padding:0;display:grid;gap:12px}
