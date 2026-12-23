@@ -159,7 +159,8 @@ section.s.how{padding-top:clamp(56px,6vw,88px)}
 .cap{margin:48px auto 0;max-width:none;text-wrap:balance;text-align:center;font:italic 400 clamp(1.15rem,1.6vw,1.4rem)/1.5 var(--display);color:var(--ink)}
 
 /* how it works */
-.how{border-top:1px solid var(--rule)}
+.how{position:relative}
+.how::before{content:"";position:absolute;top:0;left:50%;transform:translateX(-50%);width:min(100% - 2*var(--gut),var(--wrap) - 2*var(--gut));height:1px;background:var(--rule)}
 .how .head{text-align:center;margin-bottom:clamp(64px,8vw,112px)}
 .steps{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(28px,4vw,64px)}
 .steps li{border-top:1px solid var(--hair);padding-top:28px}
