@@ -6,9 +6,10 @@
 import { json } from '../lib/site.mjs';
 import { authed } from '../lib/auth.mjs';
 import { listOrders, getOrder, putOrder, deleteAudio } from '../lib/store.mjs';
+import { publicDelivery } from '../lib/delivery.mjs';
 const STATUSES = ['new', 'paid', 'in_progress', 'delivered', 'refunded', 'expired'];
-const summary = ({ question, tokenHash, tokenHash2, ...o }) => ({ ...o, hasQuestion: !!question });
-const strip = ({ tokenHash, tokenHash2, ...o }) => o;
+const summary = ({ question, tokenHash, tokenHash2, delivery, ...o }) => ({ ...o, hasQuestion: !!question, sent: !!delivery?.sentAt });
+const strip = ({ tokenHash, tokenHash2, delivery, ...o }) => ({ ...o, delivery: publicDelivery(delivery) || null });
 
 export default async req => {
   if (!authed(req)) return json({ error: 'Please sign in.' }, 401);

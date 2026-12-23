@@ -91,3 +91,60 @@ The question is kept private. Open it in your order area:
 ${siteUrl()}/admin.html#${o.id}`
   });
 }
+
+/* ---------- "Your reading is ready" ---------- */
+const longDate = (d, tz = site.business.timezone) => new Date(d).toLocaleDateString('en-US', { month: 'long', day: 'numeric', year: 'numeric', timeZone: tz });
+
+export function readingReadyHtml(o, reading, link, until) {
+  const url = siteUrl(), recorded = /record/i.test(reading?.format || '');
+  const what = [recorded ? 'Your recorded reading' : 'Your written reading', o.delivery?.photo ? 'A photo of your spread' : ''].filter(Boolean);
+  return `<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="light only"><meta name="supported-color-schemes" content="light">
+<title>Your reading is ready</title>
+<!--[if mso]><style>table,td,a,p,h1{font-family:Georgia,serif!important}</style><![endif]-->
+<style>@media (max-width:620px){.px{padding-left:24px!important;padding-right:24px!important}.k{display:block!important;width:auto!important;border-bottom:0!important;padding-bottom:2px!important}.v{display:block!important;border-top:0!important;padding-top:0!important}h1{font-size:30px!important;line-height:36px!important}}</style></head>
+<body style="margin:0;padding:0;background:${C.bg};" bgcolor="${C.bg}">
+<div style="display:none;max-height:0;overflow:hidden;mso-hide:all;">${h(reading?.name)} · open it whenever you’re ready</div>
+<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" bgcolor="${C.bg}" style="background:${C.bg};"><tr><td align="center" style="padding:0;">
+<table role="presentation" width="600" cellpadding="0" cellspacing="0" border="0" style="width:100%;max-width:600px;">
+<tr><td class="px" style="padding:44px 48px 0;"><a href="${h(url)}"><img src="${h(url)}/assets/logo-ink.png" width="130" height="42" alt="Truly True" style="display:block;border:0;width:130px;height:auto;"></a></td></tr>
+<tr><td class="px" style="padding:36px 48px 0;"><div style="border-top:1px solid ${C.rule};height:1px;line-height:1px;font-size:1px;">&nbsp;</div></td></tr>
+<tr><td class="px" style="padding:48px 48px 0;">
+<p style="margin:0 0 18px;${LABEL}">Your reading is ready</p>
+<h1 style="margin:0 0 20px;font-family:${SERIF};font-weight:400;font-size:36px;line-height:42px;color:${C.ink};">${h(firstName(o.name))}, it’s here.</h1>
+<p style="margin:0 0 36px;font-family:${SANS};font-size:16px;line-height:26px;color:${C.ink};">Your reading is ready whenever you are. There’s no rush. Find a quiet moment and open it when it feels right.</p>
+<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0">
+${[['Order', h(o.id)], ['Reading', h(reading?.name)], ['Inside', what.map(h).join('<br>')], ['Open until', h(longDate(until))]].map(([k, v], i, a) => row(k, v, i === a.length - 1).replace('width="150" style="', 'width="150" class="k" style="').replace(/<td valign="top" style="font-family/, '<td valign="top" class="v" style="font-family')).join('')}
+</table>
+<table role="presentation" cellpadding="0" cellspacing="0" border="0" style="margin:36px 0 0;"><tr><td bgcolor="${C.ink}" style="background:${C.ink};"><a href="${h(link)}" style="display:inline-block;padding:16px 28px;font-family:${SANS};font-size:13px;line-height:16px;letter-spacing:2px;text-transform:uppercase;color:#ffffff;text-decoration:none;">Open your reading</a></td></tr></table>
+<p style="margin:36px 0 0;font-family:${SANS};font-size:15px;line-height:24px;color:${C.muted};">This link is private to you. ${recorded ? 'You can download the recording to keep. ' : ''}The page closes on ${h(longDate(until))}. If anything is unclear, just reply to this email.</p>
+<p style="margin:32px 0 0;font-family:${SERIF};font-style:italic;font-size:22px;line-height:28px;color:${C.ink};">Christine</p>
+</td></tr>
+<tr><td class="px" style="padding:48px 48px 44px;"><p style="margin:0;padding-top:20px;border-top:1px solid ${C.rule};font-family:${SANS};font-size:14px;line-height:21px;color:${C.muted};">${h(site.copy.footer.scope)}</p>
+<p style="margin:12px 0 0;font-family:${SANS};font-size:14px;line-height:20px;color:${C.muted};"><a href="${h(url)}" style="color:${C.muted};">Truly True</a></p></td></tr>
+</table></td></tr></table></body></html>`;
+}
+
+export function readingReady(o, reading, link, until) {
+  const recorded = /record/i.test(reading?.format || '');
+  return send({
+    to: o.email,
+    subject: `Your Truly True reading is ready (${o.id})`,
+    html: readingReadyHtml(o, reading, link, until),
+    text: `${firstName(o.name)}, it’s here.
+
+Your reading is ready whenever you are. There’s no rush. Find a quiet moment and open it when it feels right.
+
+Open your reading: ${link}
+
+Order: ${o.id}
+Reading: ${reading?.name}
+Open until: ${longDate(until)}
+
+This link is private to you. ${recorded ? 'You can download the recording to keep. ' : ''}If anything is unclear, just reply to this email.
+
+Christine
+Truly True · ${siteUrl()}
+
+${site.copy.footer.scope}`
+  });
+}

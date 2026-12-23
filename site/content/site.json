@@ -80,7 +80,8 @@
   },
   "retention": {
     "deleteVoiceNoteDaysAfterDelivery": 30,
-    "deleteQuestionDaysAfterDelivery": 180
+    "deleteQuestionDaysAfterDelivery": 180,
+    "deleteReadingDaysAfterDelivery": 90
   },
   "images": {
     "hero": {

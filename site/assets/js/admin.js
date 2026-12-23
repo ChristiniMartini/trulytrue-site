@@ -56,9 +56,10 @@ import { loadSite, loadMode, esc, money, chrome } from './common.js';
       <p style="margin:6px 0 0;color:var(--muted)">${esc(o.email)} · ${esc(money(o.amount, o.currency))} · due ${esc(o.eta)}</p>
       <div class="q">${o.question ? esc(o.question) : '<em style="color:var(--muted)">No written question' + (o.purgedAt ? ' (deleted)' : '') + '</em>'}</div>
       ${o.hasVoice ? '<audio id="va" controls preload="none" style="width:100%"></audio>' : ''}
-      <div class="field" style="margin-top:20px"><label for="note">Private note</label><textarea id="note" style="min-height:90px">${esc(o.note || '')}</textarea></div>
+      ${['paid', 'in_progress', 'delivered'].includes(o.status) ? '<div id="dlv"></div>' : ''}
+      <div class="field" style="margin-top:20px"><label for="note">Private note (only you see this)</label><textarea id="note" style="min-height:90px">${esc(o.note || '')}</textarea></div>
       <div class="act">
-        ${['in_progress', 'delivered', 'refunded'].map(s => `<button class="btn ${s === 'delivered' ? '' : 'ghost'}" data-s="${s}" ${o.status === s ? 'disabled' : ''}>Mark ${esc(LABEL[s].toLowerCase())}</button>`).join('')}
+        ${['in_progress', 'delivered', 'refunded'].map(s => `<button class="btn ${s === 'delivered' && !['paid', 'in_progress', 'delivered'].includes(o.status) ? '' : 'ghost'}" data-s="${s}" ${o.status === s ? 'disabled' : ''}>Mark ${esc(LABEL[s].toLowerCase())}</button>`).join('')}
         <a class="btn ghost" href="mailto:${esc(o.email)}?subject=${encodeURIComponent(`Your Truly True reading (${o.id})`)}">Email ${esc(o.name)}</a>
         <button class="btn ghost" id="purge">Delete question and voice note</button>
       </div>
@@ -75,6 +76,115 @@ import { loadSite, loadMode, esc, money, chrome } from './common.js';
       if (!armed) { armed = true; e.target.textContent = 'Click again to delete permanently'; return; }
       await api('/api/admin/orders', { method: 'DELETE', body: JSON.stringify({ id: o.id }) }); await load(); open(o.id);
     };
+    if (document.getElementById('dlv')) deliver(o);
+  }
+
+  /* ---------- deliver a finished reading ---------- */
+  const CHUNK = 3 * 1024 * 1024;
+  const first = n => String(n || '').trim().split(/\s+/)[0];
+  const mb = b => `${(b / 1048576).toFixed(b < 10485760 ? 1 : 0)} MB`;
+  const put = async (qs, body) => {
+    const r = await fetch(`/api/admin/delivery?${qs}`, { method: 'PUT', headers: { authorization: `Bearer ${tok}`, 'content-type': 'application/octet-stream' }, body });
+    const j = await r.json().catch(() => ({ error: 'Upload failed.' })); if (!r.ok) throw new Error(j.error || 'Upload failed.'); return j;
+  };
+  async function fileUrl(id, kind, size, type) {          // owner preview: fetch in parts with sign-in
+    const parts = []; let got = 0;
+    while (got < size) {
+      const r = await fetch(`/api/admin/delivery?id=${encodeURIComponent(id)}&kind=${kind}`, { headers: { authorization: `Bearer ${tok}`, range: `bytes=${got}-` } });
+      if (!r.ok) throw new Error('load'); const b = await r.arrayBuffer(); if (!b.byteLength) break; parts.push(b); got += b.byteLength;
+    }
+    return URL.createObjectURL(new Blob(parts, { type }));
+  }
+  async function shrink(file) {                            // photos go up as a JPEG no wider than 2000px
+    const bmp = await createImageBitmap(file);
+    const k = Math.min(1, 2000 / Math.max(bmp.width, bmp.height));
+    const c = Object.assign(document.createElement('canvas'), { width: Math.round(bmp.width * k), height: Math.round(bmp.height * k) });
+    c.getContext('2d').drawImage(bmp, 0, 0, c.width, c.height);
+    return new Promise(res => c.toBlob(res, 'image/jpeg', 0.86));
+  }
+
+  async function deliver(o) {
+    const box = document.getElementById('dlv'); if (!box) return;
+    const r = site.readings.find(x => x.id === o.reading) || {};
+    const recorded = /record/i.test(r.format || '');
+    let d = o.delivery || {};
+    const id = encodeURIComponent(o.id);
+    const draw = () => {
+      box.innerHTML = `<div class="dv">
+        <p class="label" style="margin:28px 0 6px">Deliver this reading</p>
+        <p style="margin:0 0 18px;color:var(--muted);font-size:.95rem">${d.sentAt ? `Sent ${esc(new Date(d.sentAt).toLocaleString('en-US', { month: 'short', day: 'numeric', hour: 'numeric', minute: '2-digit' }))}. Sending again emails a new link and the old one stops working.` : `Add ${recorded ? 'your recording' : 'your written reading'} and a photo of the spread, preview it, then send. ${esc(first(o.name))} gets an email with a private link.`}</p>
+        <div class="dv-grid">
+          <div class="dv-item"><p class="dv-h">Spread photo</p>
+            ${d.photo ? `<img id="dv-img" alt="Spread photo" class="dv-img"><p class="dv-meta">${mb(d.photo.size)} · <button type="button" class="lnk" id="dv-rmp">Remove</button></p>` : '<p class="dv-meta">None yet</p>'}
+            <label class="btn ghost dv-pick">${d.photo ? 'Replace photo' : 'Choose photo'}<input type="file" accept="image/*" id="dv-photo" hidden></label>
+            <p class="dv-st" id="dv-pst" role="status"></p></div>
+          ${recorded ? `<div class="dv-item"><p class="dv-h">Recording</p>
+            ${d.audio?.complete ? `<audio id="dv-au" controls preload="none" style="width:100%"></audio><p class="dv-meta">${esc(d.audio.name || 'Recording')} · ${mb(d.audio.size)} · <button type="button" class="lnk" id="dv-rma">Remove</button></p>` : d.audio ? '<p class="dv-meta">Upload didn’t finish. Please choose the file again.</p>' : '<p class="dv-meta">None yet. A voice memo (M4A) from your phone is perfect.</p>'}
+            <label class="btn ghost dv-pick">${d.audio?.complete ? 'Replace recording' : 'Choose recording'}<input type="file" accept="audio/*,.m4a,.mp3,.wav" id="dv-audio" hidden></label>
+            <div class="dv-bar" hidden id="dv-bar"><i id="dv-fill"></i></div><p class="dv-st" id="dv-ast" role="status"></p></div>` : ''}
+        </div>
+        ${recorded ? '' : `<div class="field" style="margin-top:22px"><label for="dv-text">Written reading</label><textarea id="dv-text" style="min-height:280px" placeholder="Paste or write the reading here. Leave a blank line between paragraphs.">${esc(d.text || '')}</textarea></div>`}
+        <div class="field" style="margin-top:18px"><label for="dv-note">A short personal note (optional, shown at the end)</label><textarea id="dv-note" style="min-height:90px">${esc(d.note || '')}</textarea></div>
+        <div class="act">
+          <button type="button" class="btn ghost" id="dv-save">Save</button>
+          <button type="button" class="btn ghost" id="dv-prev">Preview</button>
+          <button type="button" class="btn" id="dv-send">${d.sentAt ? 'Send again' : `Send to ${esc(first(o.name))}`}</button>
+        </div>
+        <p class="dv-st" id="dv-msg" role="status" style="margin-top:14px"></p></div>`;
+      wire();
+    };
+    const save = async () => {
+      const body = { id: o.id, note: document.getElementById('dv-note').value };
+      const tx = document.getElementById('dv-text'); if (tx) body.text = tx.value;
+      d = { ...d, ...(await api('/api/admin/delivery', { method: 'PATCH', body: JSON.stringify(body) })) };
+    };
+    function wire() {
+      const msg = t => { document.getElementById('dv-msg').textContent = t; };
+      if (d.photo) fileUrl(o.id, 'photo', d.photo.size, d.photo.type).then(u => { const i = document.getElementById('dv-img'); if (i) i.src = u; }).catch(() => {});
+      const au = document.getElementById('dv-au');
+      if (au) au.addEventListener('play', async function once() { au.removeEventListener('play', once); if (!au.dataset.ok) { au.pause(); au.dataset.ok = 1; au.src = await fileUrl(o.id, 'audio', d.audio.size, d.audio.type); au.play(); } });
+
+      document.getElementById('dv-photo').onchange = async e => {
+        const f = e.target.files[0]; if (!f) return; const st = document.getElementById('dv-pst');
+        try { st.textContent = 'Uploading…'; await save(); d = { ...d, ...(await put(`id=${id}&kind=photo`, await shrink(f))) }; draw(); }
+        catch (x) { st.textContent = x.message === 'auth' ? '' : (x.message || 'That photo couldn’t be read. Try a JPEG.'); }
+      };
+      const ai = document.getElementById('dv-audio');
+      if (ai) ai.onchange = async e => {
+        const f = e.target.files[0]; if (!f) return;
+        const st = document.getElementById('dv-ast'), bar = document.getElementById('dv-bar'), fill = document.getElementById('dv-fill');
+        const parts = Math.ceil(f.size / CHUNK); bar.hidden = false;
+        try {
+          await save();
+          for (let i = 0; i < parts; i++) {
+            st.textContent = `Uploading ${Math.round(i / parts * 100)}%`; fill.style.width = `${i / parts * 100}%`;
+            let tries = 0;
+            for (;;) {
+              try { d = { ...d, ...(await put(`id=${id}&kind=audio&part=${i}&parts=${parts}&size=${f.size}&name=${encodeURIComponent(f.name)}`, f.slice(i * CHUNK, Math.min(f.size, (i + 1) * CHUNK)))) }; break; }
+              catch (x) { if (++tries > 2 || /choose|too long|step/.test(x.message)) throw x; await new Promise(r => setTimeout(r, 1500 * tries)); }
+            }
+          }
+          draw(); document.getElementById('dv-msg').textContent = 'Recording uploaded.';
+        } catch (x) { bar.hidden = true; st.textContent = x.message || 'Upload failed. Please try again.'; }
+      };
+      const rm = kind => async e => { if (!confirmIt(e.target, 'Click again to remove')) return; d = { ...d, ...(await api(`/api/admin/delivery?id=${id}&kind=${kind}`, { method: 'DELETE' })) }; if (!d[kind]) delete d[kind]; draw(); };
+      document.getElementById('dv-rmp')?.addEventListener('click', rm('photo'));
+      document.getElementById('dv-rma')?.addEventListener('click', rm('audio'));
+      document.getElementById('dv-save').onclick = async () => { await save(); msg('Saved.'); };
+      document.getElementById('dv-prev').onclick = async () => { await save(); window.open(`reading.html?order=${id}&preview=1`, '_blank'); };
+      document.getElementById('dv-send').onclick = async e => {
+        if (!confirmIt(e.target, d.sentAt ? 'Click again to send a new link' : `Click again to email ${first(o.name)}`)) return;
+        try {
+          await save();
+          const res = await api('/api/admin/delivery', { method: 'POST', body: JSON.stringify({ id: o.id }) });
+          await load(); await open(o.id);
+          const m = document.getElementById('dv-msg');
+          if (m) m.innerHTML = res.emailed ? `Sent. ${esc(first(o.name))} has the link in their inbox.` : `Saved and marked delivered, but the email didn’t go out. Send ${esc(first(o.name))} this link yourself: <a href="${esc(res.link)}">${esc(res.link)}</a>`;
+        } catch (x) { if (x.message !== 'auth') msg(x.message); }
+      };
+    }
+    const confirmIt = (btn, text = 'Click again to confirm') => { if (btn.dataset.armed) return true; btn.dataset.armed = 1; btn.dataset.label = btn.textContent; btn.textContent = text; setTimeout(() => { if (btn.isConnected) { delete btn.dataset.armed; btn.textContent = btn.dataset.label; } }, 5000); return false; };
+    draw();
   }
 
   tok ? load().catch(() => {}) : signIn();

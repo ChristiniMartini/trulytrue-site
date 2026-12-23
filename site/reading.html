@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<title>Your reading | Truly True</title>
+<meta name="claude:search" content="Private page where a Truly True customer opens their finished tarot reading: the recording or written reading, a photo of their spread and a personal note.">
+<meta name="robots" content="noindex, nofollow">
+<meta name="referrer" content="no-referrer">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Libre+Bodoni:ital,wght@0,400;0,500;1,400&family=Hanken+Grotesk:wght@300;400;500&family=IBM+Plex+Mono:wght@400&display=swap">
+<link rel="stylesheet" href="assets/css/site.css">
+<link rel="icon" href="assets/favicon.png">
+<style>
+.rd{padding-block:clamp(56px,8vw,120px)}
+.rd h1{font:400 clamp(2.4rem,5vw,4rem)/1.05 var(--display);margin:0 0 clamp(40px,5vw,64px);color:var(--white)}
+.rd .asked{margin:0 0 clamp(40px,5vw,56px)}
+.rd .asked .label{margin-bottom:14px}
+.rd .asked p:not(.label){font:italic 400 clamp(1.35rem,2.2vw,1.8rem)/1.3 var(--display);max-width:28ch;margin:0;color:var(--white)}
+.rd .pic{background:#1c1b19;overflow:hidden}
+.rd .pic img{display:block;width:100%;height:auto}
+.rd .pic+small{display:block;margin-top:14px}
+.rd .player{margin-top:0;max-width:none}
+.rd .player button{cursor:pointer;transition:background .3s,color .3s}
+.rd .player button:hover,.rd .player button:focus-visible{background:var(--white);color:var(--black)}
+.rd .track{flex:1;min-width:0}
+.rd .seek{-webkit-appearance:none;appearance:none;width:100%;height:20px;background:transparent;margin:0 0 6px;cursor:pointer;display:block}
+.rd .seek::-webkit-slider-runnable-track{height:1px;background:linear-gradient(to right,#f2f0eb var(--p,0%),#3d3c39 var(--p,0%))}
+.rd .seek::-moz-range-track{height:1px;background:#3d3c39}
+.rd .seek::-moz-range-progress{height:1px;background:#f2f0eb}
+.rd .seek::-webkit-slider-thumb{-webkit-appearance:none;width:11px;height:11px;border-radius:0;background:#f2f0eb;margin-top:-5px;border:0}
+.rd .seek::-moz-range-thumb{width:11px;height:11px;border-radius:0;background:#f2f0eb;border:0}
+.rd .times{display:flex;justify-content:space-between}
+.rd .dl{display:inline-block;margin-top:22px;font:400 .88rem/1.5 var(--mono);letter-spacing:.12em;text-transform:uppercase;color:#c9c6c0;background:none;border:0;border-bottom:1px solid #55534f;padding:0 0 4px;cursor:pointer}
+.rd .dl:hover{color:var(--white);border-color:var(--white)}
+.rd .excerpt{margin-top:clamp(40px,5vw,56px)}
+.rd .excerpt p:last-child{font:inherit;color:inherit;margin-top:1.15em}
+.rd .note{margin-top:clamp(40px,5vw,56px);border-top:1px solid #3d3c39;padding-top:28px;max-width:54ch;color:#d9d6cf;line-height:1.8}
+.rd .sig{color:var(--white)}
+.after{padding-block:clamp(48px,6vw,88px);color:var(--muted)}
+.after>div{max-width:62ch}
+.after p{margin:0 0 14px}
+.prev{position:sticky;top:0;z-index:5;background:var(--ink);color:var(--bg);font:400 .88rem/1.5 var(--mono);letter-spacing:.1em;text-transform:uppercase;text-align:center;padding:10px 16px}
+.miss{padding-block:clamp(64px,10vw,140px);max-width:60ch}
+.miss h1{font-size:clamp(1.8rem,3vw,2.4rem);margin:0 0 18px}
+</style>
+</head>
+<body>
+<div id="hdr"></div>
+<main id="main"><div id="rd" aria-live="polite"><div class="wrap miss"><p>Opening your reading…</p></div></div></main>
+<div id="ftr"></div>
+<script type="module" src="assets/js/reading.js"></script>
+</body>
+</html>

@@ -9,6 +9,7 @@ Tick these in order. Nothing here changes your domain or email until you choose 
 - [ ] Prices, names and weekly capacity approved in `site.json`
 - [ ] AI disclosure deferred (22 Dec 2026). Before any customer question, voice note or reading goes into an AI tool: add the AI line to the Privacy notice, list OpenAI under “Who else handles it”, and update the FAQ privacy answer and voice-note help text (wording in DECISIONS.md)
 - [x] Privacy notice and Terms approved by Christine and dated 22 Dec 2026 (no attorney review)
+- [ ] Reading delivery (built 23 Dec 2026): after publishing, send yourself one test reading and play it on your iPhone (Safari) and laptop
 - [ ] After launch: Sebastopol city business license ($27/yr if under $3,000/yr; apply at sebastopol.progressivecloud.net/blwebapplication). No fortune-telling permit needed in Sebastopol
 - [ ] Optional: add a PO box to Privacy and Terms once Christine has one. Never use her home address on the site or in emails
 - [ ] About copy, name and portrait approved

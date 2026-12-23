@@ -25,3 +25,6 @@
 9. **Sample reading.** The question and excerpt are invented for illustration and labelled as such. Replace them with a reading you write, and record the sample audio, or remove the player.
 10. **Delivery of recorded readings.** v1 assumes you send a private link from your own storage. A built-in secure delivery link can be added later.
 11. **Policies.** Privacy and Terms are drafts for review, not legal advice. Some US cities and states have rules on selling "fortune telling"; check yours. **22 Dec 2026:** Christine approved both pages as written and dated them; no attorney review. Draft banners removed; the pages make no claim of legal review.
+
+## Reading delivery (23 Dec 2026)
+Finished readings are delivered from the order area: upload the recording (or paste the written reading) and a spread photo, preview, then send. The customer gets a designed email with a private link to a Truly True page with a player and download button. The page and its files are deleted 90 days after delivery (`retention.deleteReadingDaysAfterDelivery` in site.json); the Privacy page says so. Email wording ("Maya, it’s here.") awaits Christine’s approval.
