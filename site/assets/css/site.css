@@ -88,7 +88,8 @@ h3{font-size:clamp(1.3rem,1.8vw,1.55rem)}
 /* hero: contained, quiet type beside one composed image */
 .hero{padding:clamp(48px,7vw,112px) 0 var(--sec)}
 .hero .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(40px,7vw,120px);align-items:center}
-.hero-photo{aspect-ratio:4/5;max-height:76svh;width:100%;justify-self:end}
+.hero-photo{aspect-ratio:3/4;max-height:86svh;width:100%;justify-self:end}
+.hero-photo video,.hero-photo img{object-position:50% 60%}
 .hero-copy{max-width:520px}
 .hero .kicker{color:var(--muted);margin:0 0 36px}
 .hero h1{max-width:12ch;margin:0 0 32px;text-wrap:balance}
@@ -97,7 +98,7 @@ h3{font-size:clamp(1.3rem,1.8vw,1.55rem)}
 @media (max-width:860px){
   .hero{padding-top:28px}
   .hero .wrap{grid-template-columns:1fr;gap:44px}
-  .hero-photo{order:-1;aspect-ratio:4/3;max-height:none}
+  .hero-photo{order:-1;aspect-ratio:4/5;max-height:72svh}
 }
 
 /* photo placeholder (monochrome), replaced by real photography in site.json */
