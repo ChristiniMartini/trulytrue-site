@@ -228,7 +228,8 @@ footer{background:var(--black);color:var(--white);padding:clamp(64px,8vw,104px) 
 footer .logo-ink{display:none!important}footer .logo-ivory{display:block!important}
 footer .nl{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:40px;align-items:end;padding-bottom:56px;margin-bottom:56px;border-bottom:1px solid #2e2d2a}
 footer .nl p{margin:0;max-width:44ch;font-size:1rem}
-footer .nl-row{display:flex;border:1px solid #6d6a64}
+footer .nl-row{display:flex;border:1px solid #6d6a64;position:relative}
+footer .nl-row .sr{left:0;top:0}
 footer .nl-row input[type=email]{flex:1;min-width:0;min-height:54px;padding:0 18px;background:transparent;border:0;color:var(--white);font:inherit;font-size:1rem;border-radius:0}
 footer .nl-row input::placeholder{color:#8d8a84}
 footer .nl-row input:focus{outline:none}
