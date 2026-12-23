@@ -40,7 +40,7 @@ import { loadSite, loadMode, esc, chrome } from './common.js';
   box.innerHTML = `
     ${d.preview ? '<div class="prev">Preview. This is what your customer will see.</div>' : ''}
     <section class="rd-band"><div class="wrap">
-      <p class="label">${esc(d.reading)} · ${esc(d.id)}</p>
+      <p class="label">${esc(d.reading)}</p>
       <h1>${d.name ? `For ${esc(d.name)}.` : 'Your reading.'}</h1>
       ${d.question ? `<div class="asked"><p class="label">You asked</p><p>“${esc(d.question)}”</p></div>` : ''}
     </div></section>

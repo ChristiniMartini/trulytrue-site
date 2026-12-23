@@ -113,7 +113,7 @@ export function readingReadyHtml(o, reading, link, until) {
 <h1 style="margin:0 0 20px;font-family:${SERIF};font-weight:400;font-size:36px;line-height:42px;color:${C.ink};">${h(firstName(o.name))}, it’s here.</h1>
 <p style="margin:0 0 36px;font-family:${SANS};font-size:16px;line-height:26px;color:${C.ink};">Your reading is ready whenever you are. There’s no rush. Find a quiet moment and open it when it feels right.</p>
 <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0">
-${[['Order', h(o.id)], ['Reading', h(reading?.name)], ['Inside', what.map(h).join('<br>')], ['Open until', h(longDate(until))]].map(([k, v], i, a) => row(k, v, i === a.length - 1).replace('width="150" style="', 'width="150" class="k" style="').replace(/<td valign="top" style="font-family/, '<td valign="top" class="v" style="font-family')).join('')}
+${[['Reading', h(reading?.name)], ['Inside', what.map(h).join('<br>')], ['Open until', h(longDate(until))]].map(([k, v], i, a) => row(k, v, i === a.length - 1).replace('width="150" style="', 'width="150" class="k" style="').replace(/<td valign="top" style="font-family/, '<td valign="top" class="v" style="font-family')).join('')}
 </table>
 <table role="presentation" cellpadding="0" cellspacing="0" border="0" style="margin:36px 0 0;"><tr><td bgcolor="${C.ink}" style="background:${C.ink};"><a href="${h(link)}" style="display:inline-block;padding:16px 28px;font-family:${SANS};font-size:13px;line-height:16px;letter-spacing:2px;text-transform:uppercase;color:#ffffff;text-decoration:none;">Open your reading</a></td></tr></table>
 <p style="margin:36px 0 0;font-family:${SANS};font-size:15px;line-height:24px;color:${C.muted};">This link is private to you. ${recorded ? 'You can download the recording to keep. ' : ''}The page closes on ${h(longDate(until))}. If anything is unclear, just reply to this email.</p>
@@ -128,7 +128,7 @@ export function readingReady(o, reading, link, until) {
   const recorded = /record/i.test(reading?.format || '');
   return send({
     to: o.email,
-    subject: `Your Truly True reading is ready (${o.id})`,
+    subject: 'Your Truly True reading is ready',
     html: readingReadyHtml(o, reading, link, until),
     text: `${firstName(o.name)}, it’s here.
 
@@ -136,7 +136,6 @@ Your reading is ready whenever you are. There’s no rush. Find a quiet moment a
 
 Open your reading: ${link}
 
-Order: ${o.id}
 Reading: ${reading?.name}
 Open until: ${longDate(until)}
 
