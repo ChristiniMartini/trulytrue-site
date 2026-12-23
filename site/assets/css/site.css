@@ -156,7 +156,7 @@ section.s.how{padding-top:clamp(56px,6vw,88px)}
 .offer .btn{margin-top:auto;align-self:flex-start}
 .live{margin:18px auto 0;max-width:62ch;text-wrap:balance;text-align:center;font:italic 400 clamp(1.05rem,1.3vw,1.2rem)/1.5 var(--display);color:var(--muted)}
 .live a{white-space:nowrap;color:var(--ink);text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:.2em}
-.cap{margin:48px auto 0;max-width:40ch;text-align:center;font:italic 400 clamp(1.15rem,1.6vw,1.4rem)/1.5 var(--display);color:var(--ink)}
+.cap{margin:48px auto 0;max-width:none;text-wrap:balance;text-align:center;font:italic 400 clamp(1.15rem,1.6vw,1.4rem)/1.5 var(--display);color:var(--ink)}
 
 /* how it works */
 .how{border-top:1px solid var(--rule)}
