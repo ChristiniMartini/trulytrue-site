@@ -4,7 +4,7 @@ Tick these in order. Nothing here changes your domain or email until you choose 
 
 ## Decisions (see DECISIONS.md)
 - [x] Stripe account created; business described openly as tarot readings for reflection (Christine, 18 Dec 2026). No separate written confirmation sought; watch for any review request from Stripe during activation.
-- [x] Netlify plan: staying on Free for now (decided 22 Dec 2026), badge stays. Free pauses the site at 0 of 300 monthly credits (15 per publish), so batch changes; upgrade to Personal ($9/mo) if busy
+- [x] Netlify plan: upgraded to Personal (23 Dec 2026); "Powered by Netlify" badge turned off in Manage > Settings > General.
 - [x] Launch day (22 Dec 2026): removed the "PRE-LAUNCH ONLY" noindex block from netlify.toml so search engines can find the site
 - [ ] Prices, names and weekly capacity approved in `site.json`
 - [ ] AI disclosure deferred (22 Dec 2026). Before any customer question, voice note or reading goes into an AI tool: add the AI line to the Privacy notice, list OpenAI under “Who else handles it”, and update the FAQ privacy answer and voice-note help text (wording in DECISIONS.md)
