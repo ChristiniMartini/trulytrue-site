@@ -337,3 +337,7 @@ textarea:focus{border:1px solid var(--ink);padding:16px}
 .doc li{margin-bottom:.5em}
 .doc a{border-bottom:1px solid currentColor}
 .draft{border:1px solid var(--ink);padding:16px 20px;font-size:.9rem;margin:0 0 44px}
+/* Light sections that follow each other share one gap instead of two */
+.hero{padding-bottom:clamp(56px,7vw,104px)}
+section.s.approach{padding-top:clamp(24px,3vw,48px);padding-bottom:clamp(56px,7vw,104px)}
+section.s.about{padding-top:0}
