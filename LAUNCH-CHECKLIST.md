@@ -5,7 +5,7 @@ Tick these in order. Nothing here changes your domain or email until you choose 
 ## Decisions (see DECISIONS.md)
 - [x] Stripe account created; business described openly as tarot readings for reflection (Christine, 18 Dec 2026). No separate written confirmation sought; watch for any review request from Stripe during activation.
 - [ ] Decide on Netlify plan: the free plan shows a “Powered by Netlify” badge on every page; a paid plan removes it
-- [ ] Launch day: remove the "PRE-LAUNCH ONLY" noindex block from netlify.toml so search engines can find the site
+- [x] Launch day (22 Dec 2026): removed the "PRE-LAUNCH ONLY" noindex block from netlify.toml so search engines can find the site
 - [ ] Prices, names and weekly capacity approved in `site.json`
 - [ ] AI disclosure deferred (22 Dec 2026). Before any customer question, voice note or reading goes into an AI tool: add the AI line to the Privacy notice, list OpenAI under “Who else handles it”, and update the FAQ privacy answer and voice-note help text (wording in DECISIONS.md)
 - [x] Privacy notice and Terms approved by Christine and dated 22 Dec 2026 (no attorney review)
@@ -38,13 +38,14 @@ Tick these in order. Nothing here changes your domain or email until you choose 
 - [ ] Refund in Stripe: order shows "Refunded"
 - [ ] Fill capacity: fifth booking in a week is politely refused before payment
 - [ ] `"bookingOpen": false` shows the paused message
-- [ ] Switch to live keys and make one real $35 purchase, then refund it
+- [x] Live secret key (Live app only), live webhook "Truly True Site" (4 events, https://trulytrue.com/api/payment-webhook) and its signing secret set 22 Dec 2026
+- [ ] Make one real $35 purchase, then refund it
 
 ## Domain (only with your explicit go-ahead)
-- [ ] Add TrulyTrue.com in Netlify and follow its DNS instructions
-- [ ] Confirm Microsoft 365 MX, SPF, DKIM and autodiscover records are untouched
+- [x] Add TrulyTrue.com in Netlify and follow its DNS instructions (22 Dec 2026: GoDaddy A @ → 75.2.60.5, CNAME www → trulytrue-site.netlify.app)
+- [x] Confirm Microsoft 365 MX, SPF, DKIM and autodiscover records are untouched
 - [ ] HTTPS certificate active; `www` redirects to the main domain
-- [ ] `SITE_URL` set to `https://trulytrue.com`
+- [x] `SITE_URL` set to `https://trulytrue.com`
 
 ## Accessibility and quality
 - [ ] Whole booking flow possible with keyboard only; focus always visible
