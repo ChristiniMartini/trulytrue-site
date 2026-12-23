@@ -137,7 +137,7 @@ section.s.readings{padding-bottom:clamp(56px,6vw,88px)}
 section.s.how{padding-top:clamp(56px,6vw,88px)}
 .readings-head{text-align:center;max-width:640px;margin:0 auto clamp(64px,8vw,112px)}
 .readings-head>p{color:var(--muted);margin:24px auto 0;max-width:46ch}
-.offers{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));border-top:1px solid var(--hair);border-bottom:1px solid var(--hair)}
+.offers{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));border-top:1px solid var(--hair)}
 .offer{padding:clamp(36px,5vw,72px) clamp(24px,5vw,72px);display:flex;flex-direction:column}
 .offer+.offer{border-left:1px solid var(--rule)}
 @media (max-width:760px){.offers{grid-template-columns:1fr}.offer+.offer{border-left:0;border-top:1px solid var(--rule)}.offer{padding-inline:0}}
