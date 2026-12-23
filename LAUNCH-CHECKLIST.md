@@ -28,8 +28,8 @@ Tick these in order. Nothing here changes your domain or email until you choose 
 
 ## Checkout testing (Stripe test mode)
 - [x] Written reading: book → pay with test card 4242 4242 4242 4242 → confirmation page shows "Payment received" (18 Dec 2026, sandbox)
-- [ ] Customer confirmation email arrives, shows order and dates, contains no question text
-- [ ] Owner notice arrives at christine@trulytrue.com and links to the order
+- [x] Customer confirmation email arrives, shows order and dates, contains no question text (22 Dec 2026)
+- [x] Owner notice arrives at christine@trulytrue.com and links to the order (22 Dec 2026)
 - [ ] Recorded reading with an uploaded voice note: plays in the order area
 - [ ] Recorded on a phone in Safari and Chrome: voice note records, plays back, uploads
 - [ ] Declined card (4000 0000 0000 0002) leaves the order unpaid and sends no emails
