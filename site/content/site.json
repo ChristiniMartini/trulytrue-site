@@ -8,15 +8,11 @@
     "timezone": "America/Los_Angeles",
     "weeklyCapacity": 4,
     "bookingOpen": true,
-    "closedMessage": "Readings are paused for a little while. New openings will be posted on Instagram and TikTok.",
+    "closedMessage": "Readings are paused for a little while. New openings will be posted on Instagram.",
     "social": [
       {
         "label": "Instagram",
         "url": "https://www.instagram.com/trulytruethings/"
-      },
-      {
-        "label": "TikTok",
-        "url": ""
       }
     ]
   },
