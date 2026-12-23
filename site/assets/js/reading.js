@@ -36,12 +36,13 @@ import { loadSite, loadMode, esc, chrome } from './common.js';
   let d;
   try { const r = await fetch(api(), { headers: auth }); if (!r.ok) throw 0; d = await r.json(); } catch { return missing(); }
 
-  const recorded = !!d.audio;
+  const recorded = !!d.audio, rc = site.copy.reading || {};
   box.innerHTML = `
     ${d.preview ? '<div class="prev">Preview. This is what your customer will see.</div>' : ''}
     <section class="rd-band"><div class="wrap">
       <p class="label">${esc(d.reading)}</p>
-      <h1>${d.name ? `For ${esc(d.name)}.` : 'Your reading.'}</h1>
+      <h1>${esc((rc.greeting || 'Hi {name},').replace('{name}', d.name || 'there'))}</h1>
+      ${rc.lede ? `<p class="lede rd-lede">${esc(rc.lede)}</p>` : ''}
       ${d.question ? `<div class="asked"><p class="label">You asked</p><p>“${esc(d.question)}”</p></div>` : ''}
     </div></section>
     <section class="rd"><div class="wrap"><div class="sgrid"><div>

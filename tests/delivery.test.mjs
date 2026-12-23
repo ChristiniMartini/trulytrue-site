@@ -37,7 +37,7 @@ test('private link: right token works, wrong or expired does not, token never ex
 });
 test('reading-ready email escapes names and links the private page', () => {
   const html = readingReadyHtml({ id: 'TT-ABCDEFGH', name: '<b>Sam</b> Lee', delivery: { photo: {} } }, { name: 'A Deeper Look', format: 'Recorded reading' }, 'https://trulytrue.com/reading.html?order=TT-ABCDEFGH&t=abc', new Date('2027-03-22T12:00:00Z'));
-  assert.ok(html.includes('&lt;b&gt;Sam&lt;/b&gt;, it’s here.'));
+  assert.ok(html.includes('Hi &lt;b&gt;Sam&lt;/b&gt;,'));
   assert.ok(html.includes('reading.html?order=TT-ABCDEFGH&amp;t=abc'));
   assert.ok(html.includes('March 22, 2027') && html.includes('A photo of your spread') && html.includes('download the recording'));
 });

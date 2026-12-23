@@ -258,6 +258,10 @@
     },
     "footer": {
       "scope": "Readings are for adults 18+, offered for reflection and perspective. They are not a substitute for medical, legal, financial or mental-health advice, and no outcome is predicted or guaranteed."
+    },
+    "reading": {
+      "greeting": "Hi {name},",
+      "lede": "It was a pleasure to read for you."
     }
   }
 }

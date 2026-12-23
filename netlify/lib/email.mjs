@@ -110,7 +110,7 @@ export function readingReadyHtml(o, reading, link, until) {
 <tr><td class="px" style="padding:36px 48px 0;"><div style="border-top:1px solid ${C.rule};height:1px;line-height:1px;font-size:1px;">&nbsp;</div></td></tr>
 <tr><td class="px" style="padding:48px 48px 0;">
 <p style="margin:0 0 18px;${LABEL}">Your reading is ready</p>
-<h1 style="margin:0 0 20px;font-family:${SERIF};font-weight:400;font-size:36px;line-height:42px;color:${C.ink};">${h(firstName(o.name))}, it’s here.</h1>
+<h1 style="margin:0 0 20px;font-family:${SERIF};font-weight:400;font-size:36px;line-height:42px;color:${C.ink};">Hi ${h(firstName(o.name))},</h1>
 <p style="margin:0 0 36px;font-family:${SANS};font-size:16px;line-height:26px;color:${C.ink};">Your reading is ready whenever you are. There’s no rush. Find a quiet moment and open it when it feels right.</p>
 <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0">
 ${[['Reading', h(reading?.name)], ['Inside', what.map(h).join('<br>')], ['Open until', h(longDate(until))]].map(([k, v], i, a) => row(k, v, i === a.length - 1).replace('width="150" style="', 'width="150" class="k" style="').replace(/<td valign="top" style="font-family/, '<td valign="top" class="v" style="font-family')).join('')}
@@ -130,7 +130,7 @@ export function readingReady(o, reading, link, until) {
     to: o.email,
     subject: 'Your Truly True reading is ready',
     html: readingReadyHtml(o, reading, link, until),
-    text: `${firstName(o.name)}, it’s here.
+    text: `Hi ${firstName(o.name)},
 
 Your reading is ready whenever you are. There’s no rush. Find a quiet moment and open it when it feels right.
 
