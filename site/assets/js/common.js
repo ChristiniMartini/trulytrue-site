@@ -70,6 +70,10 @@ const scenes = {
 };
 let n = 0;
 export function photo(img, scene = 'hero', eager = false) {
+  if (img && img.video) {
+    const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    return `<div class="photo">${still ? `<img src="${esc(img.src)}" alt="${esc(img.alt)}" ${eager ? 'fetchpriority="high"' : 'loading="lazy"'}>` : `<video src="${esc(img.video)}" poster="${esc(img.src)}" autoplay muted loop playsinline preload="auto" aria-label="${esc(img.alt)}" disablepictureinpicture></video>`}</div>`;
+  }
   if (img && img.src) {
     const set = img.srcset ? ` srcset="${esc(img.srcset)}" sizes="(max-width:820px) 100vw, 45vw"` : '';
     return `<div class="photo"><img src="${esc(img.src)}"${set} alt="${esc(img.alt)}" ${eager ? 'fetchpriority="high"' : 'loading="lazy"'} decoding="async"></div>`;

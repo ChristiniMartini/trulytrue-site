@@ -85,9 +85,10 @@
   },
   "images": {
     "hero": {
-      "src": "",
-      "alt": "Three tarot cards laid on undyed linen in soft morning light",
-      "direction": "Overhead or 30° view. Three cards on undyed linen, window light from the left, one hand entering the frame. Warm, quiet, unstyled."
+      "src": "assets/hero-poster.jpg",
+      "alt": "Christine laying tarot cards, the Two of Cups and the King of Wands, on a gold cloth",
+      "direction": "",
+      "video": "assets/hero-loop.mp4"
     },
     "spread": {
       "src": "assets/spread-1536.jpg",
