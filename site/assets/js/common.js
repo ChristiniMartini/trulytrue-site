@@ -75,9 +75,8 @@ export function photo(img, scene = 'hero', eager = false) {
     return `<div class="photo"><img src="${esc(img.src)}"${set} alt="${esc(img.alt)}" ${eager ? 'fetchpriority="high"' : 'loading="lazy"'} decoding="async"></div>`;
   }
   const id = ++n;
-  return `<div class="photo" tabindex="0" role="img" aria-label="Photography placeholder: ${esc(img?.alt || '')}">
-    <div class="ph">${(scenes[scene] || scenes.hero)(id)}</div>
-    <div class="ph-cap"><b>Photo to come</b><span>${esc(img?.direction || '')}</span></div></div>`;
+  return `<div class="photo" role="img" aria-label="${esc(img?.alt || '')}">
+    <div class="ph">${(scenes[scene] || scenes.hero)(id)}</div></div>`;
 }
 
 export const logo = (h = '') => `<a class="mark" href="index.html${h}" aria-label="Truly True, home">
