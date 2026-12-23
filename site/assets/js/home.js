@@ -46,7 +46,7 @@ import { loadSite, loadMode, esc, money, photo, chrome, reveal } from './common.
 
   const tm = c.testimonials;
   if (tm && tm.items && tm.items.length) {
-    $('quotes').innerHTML = tm.items.map(t => `<li><blockquote><p>“${esc(t.quote)}”</p></blockquote><p class="who">${esc(t.name)}</p></li>`).join('');
+    $('quotes').innerHTML = tm.items.map(t => `<li><span class="qm" aria-hidden="true">“</span><blockquote><p>${esc(t.quote)}</p></blockquote><p class="who">${esc(t.name)}</p></li>`).join('');
     $('words').hidden = false;
   }
   const sm = c.sample;
