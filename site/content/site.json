@@ -217,8 +217,8 @@
       "signoff": "Christine"
     },
     "faq": {
-      "label": "Questions?",
-      "headline": "Good to know.",
+      "label": "FAQs",
+      "headline": "A few things you might be wondering.",
       "items": [
         {
           "q": "What kind of question should I ask?",
