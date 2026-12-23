@@ -265,7 +265,7 @@
       "greeting": "Hi {name}, it was a pleasure to read for you."
     },
     "newsletter": {
-      "title": "Truly True Things",
+      "title": "Truly True Things newsletter",
       "line": "Occasional letters from me: new writing, readings and the odd true thing.",
       "button": "Sign up",
       "thanks": "Thank you. You’re on the list."
