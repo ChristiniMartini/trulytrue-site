@@ -167,6 +167,14 @@ section.s.how{padding-top:clamp(56px,6vw,88px)}
 @media (max-width:760px){.steps{grid-template-columns:1fr}}
 
 /* sample reading */
+.words{background:var(--black);color:var(--white);text-align:center}
+.words .label{color:#9d9a94;margin:0 0 clamp(48px,6vw,80px);font-weight:400}
+.quotes{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(40px,5vw,80px)}
+.quotes li{display:flex;flex-direction:column}
+.quotes blockquote{margin:0 0 24px}
+.quotes blockquote p{font:italic 400 clamp(1.3rem,1.9vw,1.6rem)/1.4 var(--display);margin:0;text-wrap:balance}
+.quotes .who{font:400 .88rem/1.5 var(--mono);letter-spacing:.14em;text-transform:uppercase;color:#9d9a94;margin:auto 0 0}
+@media (max-width:860px){.quotes{grid-template-columns:1fr;gap:56px;max-width:34ch;margin:0 auto}}
 .sample{background:var(--black);color:var(--white)}
 .sample .label,.sample .pos,.sample small{color:#9d9a94}
 .sample .disc{display:inline-block;font:400 .88rem/1.6 var(--mono);letter-spacing:.1em;text-transform:uppercase;border:1px solid #3d3c39;padding:10px 16px;color:#c9c6c0;margin:0 0 48px}

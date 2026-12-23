@@ -88,7 +88,7 @@ export const logo = (h = '') => `<a class="mark" href="index.html${h}" aria-labe
   <img class="logo-ivory" src="assets/logo-ivory.png" alt="" aria-hidden="true" width="574" height="188"></a>`;
 
 export function header(site, { home = true } = {}) {
-  const ids = { Approach: 'approach', Readings: 'readings', 'How it works': 'how', Sample: 'sample', About: 'about', FAQ: 'faq' };
+  const ids = { Approach: 'approach', Readings: 'readings', 'How it works': 'how', Sample: 'sample', 'Kind words': 'words', About: 'about', FAQ: 'faq' };
   const base = home ? '' : 'index.html';
   const links = site.copy.nav.map(t => `<a href="${base}#${ids[t] || ''}">${esc(t)}</a>`).join('');
   return `<a class="skip" href="#main">Skip to content</a>

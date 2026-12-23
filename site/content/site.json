@@ -114,7 +114,7 @@
       "Approach",
       "Readings",
       "How it works",
-      "Sample",
+      "Kind words",
       "About",
       "FAQ"
     ],
@@ -203,7 +203,8 @@
         "And I hope you’ll listen to her."
       ],
       "audioNote": "A sample recording will be added here.",
-      "showRecording": false
+      "showRecording": false,
+      "show": false
     },
     "about": {
       "label": "About",
@@ -268,6 +269,23 @@
       "line": "Occasional letters from me: new writing, readings and the odd true thing.",
       "button": "Sign up",
       "thanks": "Thank you. You’re on the list."
+    },
+    "testimonials": {
+      "label": "Kind words",
+      "items": [
+        {
+          "quote": "Christine helped me look at a situation I’d been stuck in for months in a completely different way.",
+          "name": "Teresa J."
+        },
+        {
+          "quote": "I wasn’t sure what to expect, but the reading felt incredibly thoughtful and personal.",
+          "name": "Sandra H."
+        },
+        {
+          "quote": "What I appreciated most was how much of the reading stayed with me in the days that followed.",
+          "name": "Marina S."
+        }
+      ]
     }
   }
 }

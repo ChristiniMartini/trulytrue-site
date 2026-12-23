@@ -44,6 +44,11 @@ import { loadSite, loadMode, esc, money, photo, chrome, reveal } from './common.
 
   $('steps').innerHTML = c.how.steps.map((s, i) => `<li><span class="no">${['One', 'Two', 'Three', 'Four', 'Five'][i]}</span><h3>${esc(s.title)}</h3><p>${esc(s.body)}</p></li>`).join('');
 
+  const tm = c.testimonials;
+  if (tm && tm.items && tm.items.length) {
+    $('quotes').innerHTML = tm.items.map(t => `<li><blockquote><p>“${esc(t.quote)}”</p></blockquote><p class="who">${esc(t.name)}</p></li>`).join('');
+    $('words').hidden = false;
+  }
   const sm = c.sample;
   $('h-sam').textContent = `“${sm.question}”`;
   const sp = site.images.spread;
@@ -57,6 +62,7 @@ import { loadSite, loadMode, esc, money, photo, chrome, reveal } from './common.
   if (!sm.disclaimer) document.querySelector('#sample .disc')?.remove();
   if (!sm.showRecording) document.querySelector('#sample .player')?.remove();
   $('excerpt').innerHTML = sm.excerpt.map(p => `<p>${esc(p)}</p>`).join('');
+  if (sm.show === false) document.getElementById('sample')?.remove();
 
   $('faq-list').innerHTML = c.faq.items.map(f => `<details><summary>${esc(f.q)}</summary><div><p>${esc(f.a)}</p></div></details>`).join('');
   const m = $('faq-mail'); m.href = `mailto:${site.business.email}`; m.textContent = site.business.email;
