@@ -104,7 +104,7 @@ import { loadSite, loadMode, esc, money, etaFor, chrome } from './common.js';
       return a && b;
     }
     if (s === 2) {
-      if (mode_ === 'voice' && voice) return err('e-question', '', 'question');
+      if (voice) return err('e-question', '', 'question');
       const v = q.value.trim();
       return err('e-question', v.length < 10 ? (mode_ === 'voice' ? 'Please record or upload a voice note, or write your question.' : 'Please share your question, even briefly.') : '', 'question');
     }
@@ -118,7 +118,7 @@ import { loadSite, loadMode, esc, money, etaFor, chrome } from './common.js';
       ['Name', $('name').value.trim(), 1],
       ['Email', $('email').value.trim(), 1],
       ['Question', q.value.trim() || '(no written question)', 2, 'q'],
-      ...(mode_ === 'voice' && voice ? [['Voice note', 'Attached', 2]] : []),
+      ...(voice ? [['Voice note', 'Attached', 2]] : []),
       ['Delivery', `${r.delivery}, expected ${etaFor(r)}`, null]
     ];
     $('review').innerHTML = rows.map(([k, v, s, cls]) => `<div><dt>${esc(k)}</dt><dd class="${cls || ''}">${esc(v)}</dd>${s === null ? '<span></span>' : `<button type="button" class="link" data-go="${s}" aria-label="Edit ${esc(k.toLowerCase())}">Edit</button>`}</div>`).join('');
@@ -151,7 +151,7 @@ import { loadSite, loadMode, esc, money, etaFor, chrome } from './common.js';
     fd.set('question', q.value.trim()); fd.set('consentScope', 'yes'); fd.set('consentPrivacy', 'yes');
     if ($('c-news')?.checked) fd.set('newsletter', 'yes');
     fd.set('website', $('website').value); fd.set('elapsed', String(Date.now() - startedAt));
-    if (mode_ === 'voice' && voice) fd.set('voice', voice.blob, voice.name);
+    if (voice) fd.set('voice', voice.blob, voice.name);
     if (mode.turnstileSiteKey && window.turnstile) fd.set('cf-turnstile-response', window.turnstile.getResponse() || '');
     try {
       const r = await fetch('/api/orders', { method: 'POST', body: fd });
