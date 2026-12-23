@@ -139,8 +139,9 @@ section.s.how{padding-top:clamp(56px,6vw,88px)}
 .readings-head>p{color:var(--muted);margin:24px auto 0;max-width:46ch}
 .offers{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));border-top:1px solid var(--hair)}
 .offer{padding:clamp(36px,5vw,72px) clamp(24px,5vw,72px);display:flex;flex-direction:column}
-.offer+.offer{border-left:1px solid var(--rule)}
-@media (max-width:760px){.offers{grid-template-columns:1fr}.offer+.offer{border-left:0;border-top:1px solid var(--rule)}.offer{padding-inline:0}}
+.offer+.offer{position:relative}
+.offer+.offer::before{content:"";position:absolute;left:0;top:clamp(36px,5vw,72px);bottom:clamp(36px,5vw,72px);width:1px;background:var(--rule)}
+@media (max-width:760px){.offers{grid-template-columns:1fr}.offer+.offer::before{display:none}.offer+.offer{border-top:1px solid var(--rule)}.offer{padding-inline:0}}
 .no{font-size:1.05rem;letter-spacing:.12em;color:var(--ink);margin:0 0 24px}
 .offer h3{font-size:clamp(2rem,3.4vw,3rem);margin:0 0 10px}
 .offer .fmt{color:var(--muted);margin:0 0 28px}
