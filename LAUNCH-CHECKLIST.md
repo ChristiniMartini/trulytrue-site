@@ -11,20 +11,22 @@ Tick these in order. Nothing here changes your domain or email until you choose 
 - [ ] Privacy notice and Terms reviewed (ideally by a lawyer) and dated
 - [ ] About copy, name and portrait approved
 - [ ] Final photography shot and added; placeholder captions gone
-- [ ] Sample reading text approved; sample recording added or the player removed
+- [x] Sample reading text approved; sample recording player hidden (`showRecording: false`)
 
 ## Accounts and configuration
-- [ ] Netlify site created from the repository
+- [x] Netlify site created from the repository (trulytrue-site.netlify.app; production public, previews private)
 - [ ] Stripe account verified, business description says "personal tarot readings for reflection, delivered digitally"
-- [ ] Stripe webhook added with the four events; signing secret saved
-- [ ] Resend account, sending subdomain verified (e.g. `orders.trulytrue.com`)
+- [x] Stripe webhook added with the four events; signing secret saved (sandbox)
+- [x] Resend account, sending subdomain verified (`orders.trulytrue.com`, DNS added at GoDaddy via Resend auto-configure, 22 Dec 2026)
+- [x] Stripe live branding set (logo and colours)
+- [x] Stripe payment methods trimmed to Cards, Apple Pay, Google Pay and Link
 - [ ] All variables from `.env.example` set in Netlify
-- [ ] Order area sign-in works at `/admin.html`
+- [x] Order area sign-in works at `/admin.html`
 - [ ] Social links added in `site.json` once accounts exist
 - [ ] Social preview image (`site/assets/social-preview.jpg`, 1200×630) replaced with a designed version
 
 ## Checkout testing (Stripe test mode)
-- [ ] Written reading: book → pay with test card 4242 4242 4242 4242 → confirmation page shows "Payment received"
+- [x] Written reading: book → pay with test card 4242 4242 4242 4242 → confirmation page shows "Payment received" (18 Dec 2026, sandbox)
 - [ ] Customer confirmation email arrives, shows order and dates, contains no question text
 - [ ] Owner notice arrives at christine@trulytrue.com and links to the order
 - [ ] Recorded reading with an uploaded voice note: plays in the order area
