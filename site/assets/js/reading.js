@@ -39,14 +39,15 @@ import { loadSite, loadMode, esc, chrome } from './common.js';
   const recorded = !!d.audio;
   box.innerHTML = `
     ${d.preview ? '<div class="prev">Preview. This is what your customer will see.</div>' : ''}
-    <section class="sample rd"><div class="wrap">
+    <section class="rd-band"><div class="wrap">
       <p class="label">${esc(d.reading)} · ${esc(d.id)}</p>
-      <div class="sgrid"><div>
+      <h1>${d.name ? `For ${esc(d.name)}.` : 'Your reading.'}</h1>
+      ${d.question ? `<div class="asked"><p class="label">You asked</p><p>“${esc(d.question)}”</p></div>` : ''}
+    </div></section>
+    <section class="rd"><div class="wrap"><div class="sgrid"><div>
         ${d.photo ? `<figure style="margin:0"><div class="pic" id="pic"><img alt="Your spread, as it was laid out for this reading" id="spimg"></div><small class="label" style="margin:14px 0 0">Your spread</small></figure>` : ''}
       </div><div>
-        <h1>${d.name ? `For ${esc(d.name)}.` : 'Your reading.'}</h1>
-        ${d.question ? `<div class="asked"><p class="label">You asked</p><p>“${esc(d.question)}”</p></div>` : ''}
-        ${recorded ? `<div class="player" id="pl">
+        ${recorded ? `<p class="label" style="margin-bottom:18px">Your recording</p><div class="player" id="pl">
             <button type="button" id="pp" aria-label="Play your reading"><svg width="14" height="16" viewBox="0 0 14 16" aria-hidden="true"><path id="ico" d="M0 0 L14 8 L0 16Z" fill="currentColor"/></svg></button>
             <div class="track"><input type="range" class="seek" id="sk" min="0" max="1000" value="0" step="1" aria-label="Position in your reading"><div class="times"><small id="cur">0:00</small><small id="dur">Recording</small></div></div>
           </div>
@@ -56,11 +57,10 @@ import { loadSite, loadMode, esc, chrome } from './common.js';
         <p class="sig">Christine</p>
       </div></div>
     </div></section>
-    <div class="wrap after"><div>
+    <div class="after"><div class="wrap"><div>
       <p>This page is private to you and stays open until <b>${esc(longDate(d.availableUntil))}</b>.${recorded ? ' Download the recording if you’d like to keep it.' : ''}</p>
-      <p>${esc(site.copy.footer.scope)}</p>
       <p>Questions? Reply to your email, or write to <a href="mailto:${esc(mail)}">${esc(mail)}</a>.</p>
-    </div></div>`;
+    </div></div></div>`;
   document.title = `Your reading | Truly True`;
 
   // spread photo
