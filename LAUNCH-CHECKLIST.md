@@ -44,7 +44,7 @@ Tick these in order. Nothing here changes your domain or email until you choose 
 ## Domain (only with your explicit go-ahead)
 - [x] Add TrulyTrue.com in Netlify and follow its DNS instructions (22 Dec 2026: GoDaddy A @ → 75.2.60.5, CNAME www → trulytrue-site.netlify.app)
 - [x] Confirm Microsoft 365 MX, SPF, DKIM and autodiscover records are untouched
-- [ ] HTTPS certificate active; `www` redirects to the main domain
+- [x] HTTPS certificate active; `www` redirects to the main domain (22 Dec 2026)
 - [x] `SITE_URL` set to `https://trulytrue.com`
 
 ## Accessibility and quality
