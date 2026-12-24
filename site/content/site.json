@@ -88,11 +88,6 @@
       "alt": "Hands laying tarot cards, the Wheel of Fortune and the Two of Cups, on a cloth in dappled sunlight",
       "video": "assets/hero-loop.mp4"
     },
-    "spread": {
-      "src": "assets/spread-1536.jpg",
-      "srcset": "assets/spread-900.webp 900w, assets/spread-1536.webp 1536w",
-      "alt": "The Four of Cups, the Hermit and the Star laid side by side on undyed linen"
-    },
     "hands": {
       "src": "",
       "alt": "Hands shuffling a deck of tarot cards"
@@ -164,42 +159,6 @@
           "body": "Within 48 hours for a written reading, or 3–5 business days for a recording. Sent privately to your inbox. No appointment, no account."
         }
       ]
-    },
-    "sample": {
-      "label": "Sample reading",
-      "disclaimer": "",
-      "question": "Why do I feel lost when nothing is technically wrong?",
-      "cards": [
-        {
-          "name": "Four of Cups",
-          "numeral": "IV",
-          "position": "What’s underneath"
-        },
-        {
-          "name": "The Hermit",
-          "numeral": "IX",
-          "position": "What’s in the way"
-        },
-        {
-          "name": "The Star",
-          "numeral": "XVII",
-          "position": "What might help"
-        }
-      ],
-      "excerpt": [
-        "Well, the Four of Cups feels pretty spot-on for your question. Look at him sitting there with all those cups. He has everything he needs, and yet…",
-        "I get the sense that you’re being a little hard on yourself about how you’re feeling. Almost as though you need something to be demonstrably wrong to justify this feeling of restlessness. You don’t, by the way. And it doesn’t make you ungrateful.",
-        "What’s really interesting to me is the Hermit sitting next to this card. Can I ask you something? When was the last time you were genuinely excited about something in your life?",
-        "I don’t mean happy. I mean that feeling of waking up in the morning with a little anticipation.",
-        "I wonder if you’ve spent so much of your life working toward things that you’ve almost forgotten what it feels like not to be working toward something. And now that some of those things you’ve worked so hard for have become your everyday life, you find yourself missing the pursuit. There can be a little grief in that, I think. Even if you’re exactly where you once hoped you’d be.",
-        "And then there’s The Star. I’m so glad this card is here. There’s something about seeing it after the Hermit that makes me want to ask you what you’re curious about these days. Is there anything you’ve always wanted to explore but quietly talked yourself out of? Something that feels a little indulgent, or impractical, or perhaps even a bit ridiculous?",
-        "I’d pay attention to whatever comes to mind. You don’t need to justify it to anyone, and you certainly don’t need to be good at it.",
-        "You know, looking at these cards together, I don’t think I’d be so quick to call what you’re feeling lost. I wonder if there’s a part of you that’s getting a little restless because she’s not done having adventures yet.",
-        "And I hope you’ll listen to her."
-      ],
-      "audioNote": "A sample recording will be added here.",
-      "showRecording": false,
-      "show": false
     },
     "about": {
       "label": "About",

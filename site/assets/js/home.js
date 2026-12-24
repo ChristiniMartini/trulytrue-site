@@ -47,20 +47,6 @@ import { loadSite, loadMode, esc, money, photo, chrome, reveal } from './common.
     $('quotes').innerHTML = tm.items.map(t => `<li><span class="qm" aria-hidden="true">“</span><blockquote><p>${esc(t.quote)}</p></blockquote><p class="who">${esc(t.name)}</p></li>`).join('');
     $('words').hidden = false;
   }
-  const sm = c.sample;
-  $('h-sam').textContent = `“${sm.question}”`;
-  const sp = site.images.spread;
-  if (sp && sp.src) {
-    $('spread').className = 'spread-photo rv';
-    $('spread').removeAttribute('role');
-    $('spread').innerHTML = photo(sp, 'hero') + `<ol class="cards">${sm.cards.map(k => `<li><span class="sr">${esc(k.name)}: </span>${esc(k.position || k.name)}</li>`).join('')}</ol>`;
-  } else {
-    $('spread').innerHTML = sm.cards.map(k => `<div class="card" role="listitem"><div class="face" aria-hidden="true"><span class="num">${esc(k.numeral)}</span><span class="nm">${esc(k.name)}</span></div><p class="pos"><span class="sr">${esc(k.name)}, </span>${esc(k.position || '')}</p></div>`).join('');
-  }
-  if (!sm.disclaimer) document.querySelector('#sample .disc')?.remove();
-  if (!sm.showRecording) document.querySelector('#sample .player')?.remove();
-  $('excerpt').innerHTML = sm.excerpt.map(p => `<p>${esc(p)}</p>`).join('');
-  if (sm.show === false) document.getElementById('sample')?.remove();
 
   $('faq-list').innerHTML = c.faq.items.map(f => `<details><summary>${esc(f.q)}</summary><div><p>${esc(f.a)}</p></div></details>`).join('');
   const m = $('faq-mail'); m.href = `mailto:${site.business.email}`; m.textContent = site.business.email;

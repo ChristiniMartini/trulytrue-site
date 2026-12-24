@@ -166,31 +166,6 @@ section.s.how{padding-top:clamp(56px,6vw,88px)}
 .quotes blockquote p{font:italic 400 clamp(1.3rem,1.9vw,1.6rem)/1.4 var(--display);margin:0;text-wrap:balance}
 .quotes .who{font:400 .88rem/1.5 var(--mono);letter-spacing:.14em;text-transform:uppercase;color:#9d9a94;margin:auto 0 0}
 @media (max-width:860px){.quotes{grid-template-columns:1fr;gap:56px;max-width:34ch;margin:0 auto}}
-.sample{background:var(--black);color:var(--white)}
-.sample .label,.sample .pos,.sample small{color:#9d9a94}
-.sample .disc{display:inline-block;font:400 .88rem/1.6 var(--mono);letter-spacing:.1em;text-transform:uppercase;border:1px solid #3d3c39;padding:10px 16px;color:#c9c6c0;margin:0 0 48px}
-.sample .q{font-style:italic;font-size:clamp(1.7rem,3.2vw,2.6rem);line-height:1.2;max-width:22ch;margin:0 0 clamp(48px,6vw,72px)}
-.sgrid{display:grid;grid-template-columns:minmax(0,6fr) minmax(0,5fr);gap:clamp(40px,7vw,120px);align-items:start}
-@media (max-width:900px){.sgrid{grid-template-columns:1fr}}
-.spread{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(12px,2vw,24px);max-width:580px}
-.card{text-align:center}
-.card .face{aspect-ratio:7/12;background:#f2f0eb;color:#111;position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:12%}
-.card .face::before{content:"";position:absolute;inset:7%;border:1px solid #111;opacity:.8}
-.card .num{font:400 clamp(1.6rem,3.4vw,2.6rem)/1 var(--display)}
-.card .nm{font:400 clamp(.58rem,1vw,.72rem)/1.5 var(--mono);letter-spacing:.14em;text-transform:uppercase;margin-top:14px}
-.card .pos{margin-top:18px;font-size:.88rem}
-.excerpt{max-width:54ch;font-size:1.06rem;line-height:1.85;color:#d9d6cf}
-.excerpt p+p{margin-top:1.15em}
-.excerpt p:last-child{font:italic 400 clamp(1.3rem,1.8vw,1.55rem)/1.4 var(--display);color:var(--white);margin-top:1.6em}
-.sgrid>div:first-child{position:sticky;top:120px}
-@media (max-width:900px){.sgrid>div:first-child{position:static}}
-.spread-photo .photo{aspect-ratio:3/2;height:auto}
-.spread-photo .cards{list-style:none;margin:18px 0 0;padding:0 7%;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;text-align:center;font-size:.88rem;line-height:1.4;color:#9d9a94}
-.player{margin-top:48px;display:flex;align-items:center;gap:20px;max-width:540px;border-top:1px solid #3d3c39;padding-top:24px}
-.player button{width:48px;height:48px;border-radius:0;border:1px solid #55534f;background:transparent;color:inherit;flex:none;display:grid;place-items:center}
-.player button[disabled]{opacity:.5}
-.player .bar{height:1px;background:#3d3c39;margin-bottom:10px}
-.player small{font:400 .88rem/1.5 var(--mono);letter-spacing:.12em;text-transform:uppercase}
 
 .about .wrap{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:clamp(40px,9vw,150px);align-items:center}
 .about .photo{aspect-ratio:4/5}
