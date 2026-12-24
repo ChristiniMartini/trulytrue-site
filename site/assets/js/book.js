@@ -26,7 +26,6 @@ import { loadSite, loadMode, esc, money, etaFor, chrome } from './common.js';
   q.addEventListener('input', count);
   $('vlimit').textContent = `up to ${Math.round(lim.voiceNoteMaxSeconds / 60)} min, ${lim.voiceNoteMaxMB} MB`;
 
-  /* restore an unsent draft (never the voice note) */
   try {
     const d = JSON.parse(sessionStorage.getItem(KEY) || '{}');
     for (const k of ['name', 'email', 'question']) if (d[k]) $(k).value = d[k];
@@ -51,7 +50,6 @@ import { loadSite, loadMode, esc, money, etaFor, chrome } from './common.js';
   }
   aside();
 
-  /* written or voice */
   const setMode = m => {
     mode_ = m;
     $('t-write').setAttribute('aria-pressed', m === 'write'); $('t-voice').setAttribute('aria-pressed', m === 'voice');
@@ -93,7 +91,6 @@ import { loadSite, loadMode, esc, money, etaFor, chrome } from './common.js';
     } catch { $('rec-status').textContent = "Your browser didn’t allow the microphone. You can upload a recording instead."; }
   };
 
-  /* validation (the server checks all of this again) */
   const err = (id, msg, field) => { $(id).textContent = msg || ''; if (field) $(field).setAttribute('aria-invalid', !!msg); return !msg; };
   const emailOk = v => /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v);
   function valid(s) {

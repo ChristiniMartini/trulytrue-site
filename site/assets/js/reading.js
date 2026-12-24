@@ -19,7 +19,6 @@ import { loadSite, loadMode, esc, chrome } from './common.js';
       <p>Reading pages stay open for ${site.retention.deleteReadingDaysAfterDelivery || 90} days. If you need yours again, write to <a href="mailto:${esc(mail)}">${esc(mail)}</a> with your order number and I’ll help.</p></div>`;
   };
 
-  // Fetch a whole file in pieces (the server answers in parts), for downloads and owner previews.
   async function wholeFile(kind, size, type, onProgress) {
     const parts = []; let got = 0;
     while (got < size) {
@@ -64,7 +63,6 @@ import { loadSite, loadMode, esc, chrome } from './common.js';
     </div></div></div>`;
   document.title = `Your reading | Truly True`;
 
-  // spread photo
   if (d.photo) {
     const img = document.getElementById('spimg');
     if (preview) {
@@ -72,7 +70,6 @@ import { loadSite, loadMode, esc, chrome } from './common.js';
     } else img.src = api('&kind=photo');
   }
 
-  // player
   if (recorded) {
     const a = new Audio(); a.preload = 'metadata';
     const pp = document.getElementById('pp'), ico = document.getElementById('ico'), sk = document.getElementById('sk');

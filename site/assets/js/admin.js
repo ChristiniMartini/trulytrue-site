@@ -104,7 +104,6 @@ import { loadSite, loadMode, esc, money, chrome } from './common.js';
     if (document.getElementById('dlv')) deliver(o);
   }
 
-  /* ---------- deliver a finished reading ---------- */
   const CHUNK = 3 * 1024 * 1024;
   const first = n => String(n || '').trim().split(/\s+/)[0];
   const mb = b => `${(b / 1048576).toFixed(b < 10485760 ? 1 : 0)} MB`;
@@ -112,7 +111,7 @@ import { loadSite, loadMode, esc, money, chrome } from './common.js';
     const r = await fetch(`/api/admin/delivery?${qs}`, { method: 'PUT', headers: { authorization: `Bearer ${tok}`, 'content-type': 'application/octet-stream' }, body });
     const j = await r.json().catch(() => ({ error: 'Upload failed.' })); if (!r.ok) throw new Error(j.error || 'Upload failed.'); return j;
   };
-  async function fileUrl(id, kind, size, type) {          // owner preview: fetch in parts with sign-in
+  async function fileUrl(id, kind, size, type) {
     const parts = []; let got = 0;
     while (got < size) {
       const r = await fetch(`/api/admin/delivery?id=${encodeURIComponent(id)}&kind=${kind}`, { headers: { authorization: `Bearer ${tok}`, range: `bytes=${got}-` } });
@@ -120,7 +119,7 @@ import { loadSite, loadMode, esc, money, chrome } from './common.js';
     }
     return URL.createObjectURL(new Blob(parts, { type }));
   }
-  async function shrink(file) {                            // photos go up as a JPEG no wider than 2000px
+  async function shrink(file) {
     const bmp = await createImageBitmap(file);
     const k = Math.min(1, 2000 / Math.max(bmp.width, bmp.height));
     const c = Object.assign(document.createElement('canvas'), { width: Math.round(bmp.width * k), height: Math.round(bmp.height * k) });

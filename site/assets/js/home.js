@@ -13,7 +13,6 @@ import { loadSite, loadMode, esc, money, photo, chrome, reveal } from './common.
   $('themes').innerHTML = c.approach.themes.map(t => `<li>${esc(t)}</li>`).join('');
   $('about-body').innerHTML = c.about.body.map(p => `<p>${esc(p)}</p>`).join('');
 
-  /* readings: only enabled offers are shown and sold */
   const cur = site.business.currency;
   const offers = site.readings.filter(r => r.enabled);
   const open = site.business.bookingOpen;
@@ -31,7 +30,6 @@ import { loadSite, loadMode, esc, money, photo, chrome, reveal } from './common.
       <a class="btn${open ? '' : ' ghost'}" href="book.html#${esc(r.id)}" ${open ? '' : 'aria-disabled="true" tabindex="-1"'}>Choose this reading<span class="sr">: ${esc(r.name)}</span></a>
     </article>`).join('');
 
-  /* availability: the server is the source of truth; the demo shows the configured weekly number */
   let capText = `${c.readings.capacityNote}`;
   if (!open) capText = site.business.closedMessage;
   else if (mode.live && typeof mode.remaining === 'number') {

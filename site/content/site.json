@@ -1,5 +1,4 @@
 {
-  "_readme": "Each reading’s delivery promise is set by \"eta\": use { \"hours\": 48 } or { \"businessDays\": [3, 5] }, and keep \"turnaround\" (the words shown) matching. Edit this file to change prices, availability, copy and images. Prices are in cents (3500 = $35). Save, then redeploy. See README.md.",
   "business": {
     "name": "Truly True",
     "tagline": "Tarot for real life",
@@ -87,26 +86,22 @@
     "hero": {
       "src": "assets/hero-poster.jpg",
       "alt": "Hands laying tarot cards, the Wheel of Fortune and the Two of Cups, on a cloth in dappled sunlight",
-      "direction": "",
       "video": "assets/hero-loop.mp4"
     },
     "spread": {
       "src": "assets/spread-1536.jpg",
       "srcset": "assets/spread-900.webp 900w, assets/spread-1536.webp 1536w",
-      "alt": "The Four of Cups, the Hermit and the Star laid side by side on undyed linen",
-      "direction": ""
+      "alt": "The Four of Cups, the Hermit and the Star laid side by side on undyed linen"
     },
     "hands": {
       "src": "",
-      "alt": "Hands shuffling a deck of tarot cards",
-      "direction": "Hands mid-shuffle, sleeves rolled, shallow depth of field. No faces, no candles."
+      "alt": "Hands shuffling a deck of tarot cards"
     },
     "portrait": {
       "mono": false,
       "src": "assets/portrait-1200.jpg",
       "srcset": "assets/portrait-720.webp 720w, assets/portrait-1200.webp 1200w",
-      "alt": "Christine, the reader behind Truly True, smiling in a sunlit room",
-      "direction": ""
+      "alt": "Christine, the reader behind Truly True, smiling in a sunlit room"
     }
   },
   "copy": {

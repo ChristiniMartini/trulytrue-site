@@ -55,3 +55,7 @@ A hidden honeypot field, a minimum-time check and rate limits are on by default.
 - Netlify Functions v2 in `netlify/functions/`, shared code in `netlify/lib/`, private storage in Netlify Blobs (`orders`, `voice-notes`, `order-index`).
 - Endpoints: `GET /api/config`, `POST /api/orders`, `POST /api/payment-webhook`, `GET /api/order-status`, `POST /api/admin/login`, `GET|PATCH|DELETE /api/admin/orders`, `GET /api/admin/audio`, plus the scheduled `cleanup`.
 - `npm install && npm test` runs unit tests for validation, webhook signatures, admin tokens, capacity weeks and delivery dates. `npx netlify dev` runs everything locally; use `stripe listen --forward-to localhost:8888/api/payment-webhook` for end-to-end tests.
+
+## Editing notes for site.json
+
+Each reading’s delivery promise is set by "eta": use { "hours": 48 } or { "businessDays": [3, 5] }, and keep "turnaround" (the words shown) matching. Prices are in cents (3500 = $35). Save, then redeploy.

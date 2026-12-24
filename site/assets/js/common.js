@@ -1,4 +1,3 @@
-/* Truly True — shared helpers. Content lives in /content/site.json. */
 export const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 
 export async function loadSite() {
@@ -7,7 +6,6 @@ export async function loadSite() {
   return r.json();
 }
 
-/* Is the live back end connected? Anything other than a clear yes means demo. */
 export async function loadMode() {
   try {
     const r = await fetch('/api/config', { headers: { accept: 'application/json' } });
@@ -20,8 +18,6 @@ export async function loadMode() {
 export const money = (cents, cur = 'usd') =>
   new Intl.NumberFormat('en-US', { style: 'currency', currency: cur.toUpperCase(), minimumFractionDigits: cents % 100 ? 2 : 0 }).format(cents / 100);
 
-/* When a reading should arrive, from its "eta" in site.json:
-   { "hours": 48 } or { "businessDays": [3, 5] } (weekends skipped; public holidays not counted). */
 export function etaFor(r, from = new Date()) {
   const e = r?.eta || { businessDays: [3, 5] };
   const day = { weekday: 'short', month: 'short', day: 'numeric' };
@@ -34,7 +30,6 @@ export function etaFor(r, from = new Date()) {
   return `${add(min).toLocaleDateString('en-US', day)} – ${add(max).toLocaleDateString('en-US', day)}`;
 }
 
-/* Card back, drawn from the chevron in the Truly True mark. Original artwork, no deck imagery. */
 const back = (x, y, w, r, id) => {
   const h = w * 12 / 7;
   return `<g transform="translate(${x} ${y}) rotate(${r} ${w/2} ${h/2})" filter="url(#sh${id})">
@@ -92,7 +87,7 @@ export function header(site, { home = true } = {}) {
   const base = home ? '' : 'index.html';
   const links = site.copy.nav.map(t => `<a href="${base}#${ids[t] || ''}">${esc(t)}</a>`).join('');
   return `<a class="skip" href="#main">Skip to content</a>
-  <div class="demo" id="demo" hidden>Prototype. Checkout and email are not connected. No payment is taken and nothing is sent.</div>
+  <div class="demo" id="demo" hidden>Preview mode. Checkout and email are not connected. No payment is taken and nothing is sent.</div>
   <header class="top"><div class="bar3">
     <nav class="nav" aria-label="Main">${links}</nav>
     ${logo()}
@@ -145,7 +140,7 @@ export function reveal() {
   if (matchMedia('(prefers-reduced-motion: reduce)').matches || !('IntersectionObserver' in window)) return;
   const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), { rootMargin: '0px 0px -8% 0px' });
   document.querySelectorAll('.rv').forEach(el => {
-    if (el.getBoundingClientRect().top < innerHeight) return; // already visible: no flash
+    if (el.getBoundingClientRect().top < innerHeight) return;
     el.classList.add('pre'); el.classList.remove('in'); io.observe(el);
   });
 }
