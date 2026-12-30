@@ -335,3 +335,5 @@ section.s.how{padding-bottom:clamp(56px,7vw,104px)}
 .sgrid>div:first-child{position:sticky;top:120px}
 @media (max-width:900px){.sgrid{grid-template-columns:1fr}.sgrid>div:first-child{position:static}}
 .player button[disabled]{opacity:.5}
+.sgrid.solo{grid-template-columns:minmax(0,1fr);max-width:640px}
+.sgrid.solo>div:first-child{display:none}

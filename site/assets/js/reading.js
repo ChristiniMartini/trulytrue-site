@@ -44,7 +44,7 @@ import { loadSite, loadMode, esc, chrome } from './common.js';
       ${rc.lede ? `<p class="lede rd-lede">${esc(rc.lede)}</p>` : ''}
       ${d.question ? `<div class="asked"><p class="label">You asked</p><p>“${esc(d.question)}”</p></div>` : ''}
     </div></section>
-    <section class="rd"><div class="wrap"><div class="sgrid"><div>
+    <section class="rd"><div class="wrap"><div class="sgrid${d.photo ? '' : ' solo'}"><div>
         ${d.photo ? `<figure style="margin:0"><div class="pic" id="pic"><img alt="Your spread, as it was laid out for this reading" id="spimg"></div><small class="label" style="margin:14px 0 0">Your spread</small></figure>` : ''}
       </div><div>
         ${recorded ? `<p class="label" style="margin-bottom:18px">Your recording</p><div class="player" id="pl">
