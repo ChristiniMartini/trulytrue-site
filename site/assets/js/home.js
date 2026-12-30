@@ -48,6 +48,15 @@ import { loadSite, loadMode, esc, money, photo, chrome, reveal } from './common.
     $('words').hidden = false;
   }
 
+  const sp = c.samplePdf;
+  if (sp && sp.show && sp.file) {
+    $('sample-open').href = sp.file; $('sample-pages').href = sp.file;
+    $('sample-pages').setAttribute('aria-label', `${sp.button} (opens the PDF)`);
+    $('sample-pages').innerHTML = (sp.pages || []).slice(0, 2).reverse().map((src, i, a) => `<img src="${esc(src)}" alt="${i === a.length - 1 ? esc(sp.alt || '') : ''}" loading="lazy" width="1000" height="1294">`).join('');
+    $('sample-meta').textContent = sp.meta || '';
+    $('sample').hidden = false;
+  } else document.getElementById('sample')?.remove();
+
   $('faq-list').innerHTML = c.faq.items.map(f => `<details><summary>${esc(f.q)}</summary><div><p>${esc(f.a)}</p></div></details>`).join('');
   const m = $('faq-mail'); m.href = `mailto:${site.business.email}`; m.textContent = site.business.email;
 
