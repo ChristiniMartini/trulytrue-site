@@ -179,7 +179,7 @@ import { loadSite, loadMode, esc, money, chrome } from './common.js';
     const draw = () => {
       box.innerHTML = `<div class="dv">
         <p class="label" style="margin:28px 0 6px">Deliver this reading</p>
-        <p style="margin:0 0 18px;color:var(--muted);font-size:.95rem">${d.sentAt ? `Sent ${esc(new Date(d.sentAt).toLocaleString('en-US', { month: 'short', day: 'numeric', hour: 'numeric', minute: '2-digit' }))}. Sending again emails a new link and the old one stops working.` : `Add ${recorded ? 'your recording' : 'your written reading'} and a photo of the spread, preview it, then send. ${esc(first(o.name))} gets an email with a private link.`}</p>
+        <p style="margin:0 0 18px;color:var(--muted);font-size:.95rem">${d.sentAt ? `Sent ${esc(new Date(d.sentAt).toLocaleString('en-US', { month: 'short', day: 'numeric', hour: 'numeric', minute: '2-digit' }))}. Sending again emails a new link and the old one stops working.` : `Add ${recorded ? 'your recording' : 'your reading PDF'} and a photo of the spread, preview it, then send. ${esc(first(o.name))} gets an email with a private link.`}</p>
         <div class="dv-grid">
           <div class="dv-item"><p class="dv-h">Spread photo</p>
             ${d.photo ? `<img id="dv-img" alt="Spread photo" class="dv-img"><p class="dv-meta">${mb(d.photo.size)} · <button type="button" class="lnk" id="dv-rmp">Remove</button></p>` : '<p class="dv-meta">None yet</p>'}
@@ -194,7 +194,7 @@ import { loadSite, loadMode, esc, money, chrome } from './common.js';
             <label class="btn ghost dv-pick">${d.pdf?.complete ? 'Replace PDF' : 'Choose PDF'}<input type="file" accept="application/pdf,.pdf" id="dv-pdf" hidden></label>
             <div class="dv-bar" hidden id="dv-pbar"><i id="dv-pfill"></i></div><p class="dv-st" id="dv-pdst" role="status"></p></div>
         </div>
-        ${recorded ? '' : `<div class="field" style="margin-top:22px"><label for="dv-text">Written reading (not needed if you attach a PDF)</label><textarea id="dv-text" style="min-height:280px" placeholder="Paste or write the reading here. Leave a blank line between paragraphs.">${esc(d.text || '')}</textarea></div>`}
+        ${recorded ? '' : `<div class="field" style="margin-top:22px"><label for="dv-text">Backup: paste the reading here only if the PDF won’t upload</label><textarea id="dv-text" style="min-height:280px" placeholder="Paste or write the reading here. Leave a blank line between paragraphs.">${esc(d.text || '')}</textarea></div>`}
         <div class="field" style="margin-top:18px"><label for="dv-note">A short personal note (optional, shown at the end)</label><textarea id="dv-note" style="min-height:90px">${esc(d.note || '')}</textarea></div>
         <div class="act">
           <button type="button" class="btn ghost" id="dv-save">Save</button>
