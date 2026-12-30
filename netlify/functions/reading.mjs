@@ -12,7 +12,7 @@ export default async req => {
   const o = /^TT-[A-Z0-9]{8}$/.test(id) && await getOrder(id);
   const preview = !!o && authed(req);
   if (!o || !(preview || linkOk(o, t))) return json({ error: 'Not found' }, 404);
-  if (kind === 'audio' || kind === 'photo') return serveFile(req, o, kind);
+  if (['audio', 'photo', 'pdf'].includes(kind)) return serveFile(req, o, kind);
 
   const d = o.delivery || {}, r = site.readings.find(x => x.id === o.reading) || {};
   return json({
@@ -26,6 +26,7 @@ export default async req => {
     note: d.note || '',
     audio: d.audio?.complete ? { size: d.audio.size, type: d.audio.type } : null,
     photo: d.photo ? { type: d.photo.type } : null,
+    pdf: d.pdf?.complete ? { size: d.pdf.size, type: d.pdf.type } : null,
     sentAt: d.sentAt || null,
     availableUntil: (o.deliveredAt ? expiresAt(o.deliveredAt) : new Date(Date.now() + keepDays() * 864e5)).toISOString()
   });

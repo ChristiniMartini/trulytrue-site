@@ -98,7 +98,8 @@ const longDate = (d, tz = site.business.timezone) => new Date(d).toLocaleDateStr
 
 export function readingReadyHtml(o, reading, link, until) {
   const url = siteUrl(), recorded = /record/i.test(reading?.format || '');
-  const what = [recorded ? 'Your recorded reading' : 'Your written reading', o.delivery?.photo ? 'A photo of your spread' : ''].filter(Boolean);
+  const pdf = !!o.delivery?.pdf?.complete;
+  const what = [recorded ? 'Your recorded reading' : pdf ? 'Your written reading, as a PDF to keep' : 'Your written reading', recorded && pdf ? 'A PDF of your reading to keep' : '', o.delivery?.photo ? 'A photo of your spread' : ''].filter(Boolean);
   return `<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="light only"><meta name="supported-color-schemes" content="light">
 <title>Your reading is ready</title>
 <!--[if mso]><style>table,td,a,p,h1{font-family:Georgia,serif!important}</style><![endif]-->

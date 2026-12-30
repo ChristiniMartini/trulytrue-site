@@ -52,13 +52,14 @@ import { loadSite, loadMode, esc, chrome } from './common.js';
             <div class="track"><input type="range" class="seek" id="sk" min="0" max="1000" value="0" step="1" aria-label="Position in your reading"><div class="times"><small id="cur">0:00</small><small id="dur">Recording</small></div></div>
           </div>
           <button type="button" class="dl" id="dl">Download the recording</button>` : ''}
+        ${d.pdf ? `<div class="rd-pdf"><p class="label" style="margin-bottom:14px">Your reading</p><p>${recorded ? 'A copy of your reading to keep, as a PDF.' : 'Your reading is ready as a PDF, laid out to read slowly or print.'}</p><p class="rd-pdf-act"><a class="btn" id="pdf" href="#" target="_blank" rel="noopener" aria-disabled="true">Open your reading</a><a class="dl" id="pdfdl" href="#">Download the PDF</a></p><small class="rd-pdf-st" id="pdfst" role="status"></small></div>` : ''}
         ${d.text ? `<div class="excerpt">${paras(d.text)}</div>` : ''}
         ${d.note ? `<div class="note">${paras(d.note)}</div>` : ''}
         <p class="sig">Christine</p>
       </div></div>
     </div></section>
     <div class="after"><div class="wrap"><div>
-      <p>This page is private to you and stays open until <b>${esc(longDate(d.availableUntil))}</b>.${recorded ? ' Download the recording if you’d like to keep it.' : ''}</p>
+      <p>This page is private to you and stays open until <b>${esc(longDate(d.availableUntil))}</b>.${recorded ? ' Download the recording if you’d like to keep it.' : d.pdf ? ' Save the PDF if you’d like to keep it.' : ''}</p>
       <p>Questions? Reply to your email, or write to <a href="mailto:${esc(mail)}">${esc(mail)}</a>.</p>
     </div></div></div>`;
   document.title = `Your reading | Truly True`;
@@ -68,6 +69,16 @@ import { loadSite, loadMode, esc, chrome } from './common.js';
     if (preview) {
       fetch(api('&kind=photo'), { headers: auth }).then(r => r.ok ? r.blob() : null).then(b => { if (b) img.src = URL.createObjectURL(b); });
     } else img.src = api('&kind=photo');
+  }
+
+  if (d.pdf) {
+    const btn = document.getElementById('pdf'), st = document.getElementById('pdfst');
+    const fname = `Truly True Reading${d.name ? ` for ${d.name}` : ''}.pdf`;
+    let url = null;
+    const get = () => url ? Promise.resolve(url) : wholeFile('pdf', d.pdf.size, 'application/pdf', f => { st.textContent = `Preparing ${Math.round(f * 100)}%`; })
+      .then(b => { url = URL.createObjectURL(new File([b], fname, { type: 'application/pdf' })); st.textContent = ''; btn.href = url; btn.removeAttribute('aria-disabled'); const dl = document.getElementById('pdfdl'); dl.href = url; dl.download = fname; return url; });
+    get().catch(() => { st.textContent = 'Couldn’t prepare the PDF. Tap to try again.'; });
+    [btn, document.getElementById('pdfdl')].forEach(a => a.addEventListener('click', e => { if (url) return; e.preventDefault(); get().then(() => a.click()).catch(() => { st.textContent = 'That didn’t work. Please try again.'; }); }));
   }
 
   if (recorded) {

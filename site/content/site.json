@@ -243,12 +243,11 @@
     },
     "samplePdf": {
       "show": true,
-      "label": "Sample reading",
+      "label": "Sample written reading",
       "headline": "See what you’ll receive.",
-      "body": "A sample reading, laid out just as yours will be: your question, a photo of your spread, and what the cards bring forward.",
+      "body": "A sample of A Little Clarity, laid out just as your written reading will be: your question, a photo of your spread, and what the cards bring forward.",
       "button": "Read the sample",
       "file": "assets/Truly%20True%20Sample%20Reading.pdf",
-      "meta": "PDF, three pages",
       "pages": [
         "assets/sample-page-1.jpg",
         "assets/sample-page-2.jpg"

@@ -3,13 +3,14 @@
 //   PUT   ?id=&kind=photo  (image bytes)          spread photo (the order area shrinks it first)
 //   PUT   ?id=&kind=audio&part=&parts=&size=      one piece of the recording, in order
 //   DELETE ?id=&kind=audio|photo                  remove a file
-//   GET   ?id=&kind=audio|photo                   play or view it (supports byte ranges)
+//   PUT   ?id=&kind=pdf&part=&parts=&size=        one piece of the finished reading PDF
+//   GET   ?id=&kind=audio|photo|pdf                   play or view it (supports byte ranges)
 //   POST  {id}                                    send: create the private link, email it, mark delivered
 import site, { json, reading as readingFor, siteUrl } from '../lib/site.mjs';
 import { authed } from '../lib/auth.mjs';
 import { getOrder, putOrder } from '../lib/store.mjs';
 import { audioKind } from '../lib/util.mjs';
-import { CHUNK, MAX_AUDIO, MAX_PHOTO, putPiece, deleteFiles, serveFile, imageKind, readyToSend, newLink, expiresAt, publicDelivery } from '../lib/delivery.mjs';
+import { CHUNK, MAX_AUDIO, MAX_PHOTO, MAX_PDF, isPdf, putPiece, deleteFiles, serveFile, imageKind, readyToSend, newLink, expiresAt, publicDelivery } from '../lib/delivery.mjs';
 import { readingReady } from '../lib/email.mjs';
 
 const okId = id => /^TT-[A-Z0-9]{8}$/.test(id || '');
@@ -28,7 +29,7 @@ export default async req => {
   const kind = q('kind');
 
   if (req.method === 'GET') {
-    if (kind === 'audio' || kind === 'photo') return serveFile(req, o, kind);
+    if (['audio', 'photo', 'pdf'].includes(kind)) return serveFile(req, o, kind);
     return json(publicDelivery(o.delivery));
   }
 
@@ -48,31 +49,31 @@ export default async req => {
       o.delivery.photo = { type, size: buf.byteLength, chunk: CHUNK };
       await putOrder(o); return json(publicDelivery(o.delivery));
     }
-    if (kind === 'audio') {
+    if (kind === 'audio' || kind === 'pdf') {
       const part = Number(q('part')), parts = Number(q('parts')), size = Number(q('size'));
       if (!Number.isInteger(part) || !Number.isInteger(parts) || part < 0 || part >= parts || !(size > 0)) return json({ error: 'Bad upload.' }, 400);
-      if (size > MAX_AUDIO) return json({ error: 'That recording is too long. Please keep it under about three hours.' }, 413);
+      if (size > (kind === 'pdf' ? MAX_PDF : MAX_AUDIO)) return json({ error: kind === 'pdf' ? 'That PDF is too large. Please keep it under 60 MB.' : 'That recording is too long. Please keep it under about three hours.' }, 413);
       if (parts !== Math.ceil(size / CHUNK)) return json({ error: 'Bad upload.' }, 400);
       const expected = part < parts - 1 ? CHUNK : size - CHUNK * (parts - 1);
       if (buf.byteLength !== expected) return json({ error: 'Part of the upload went missing. Please try again.' }, 400);
       if (part === 0) {
-        const type = audioKind(buf);
-        if (!type) return json({ error: 'Please choose an audio file (M4A, MP3, WAV or similar).' }, 400);
-        await deleteFiles(o.id, 'audio');
-        o.delivery.audio = { type, size, chunk: CHUNK, parts, received: 0, complete: false, name: q('name').slice(0, 120) };
-      } else if (!o.delivery.audio || o.delivery.audio.size !== size || o.delivery.audio.received !== part) {
+        const type = kind === 'pdf' ? (isPdf(buf) ? 'application/pdf' : null) : audioKind(buf);
+        if (!type) return json({ error: kind === 'pdf' ? 'Please choose a PDF file.' : 'Please choose an audio file (M4A, MP3, WAV or similar).' }, 400);
+        await deleteFiles(o.id, kind);
+        o.delivery[kind] = { type, size, chunk: CHUNK, parts, received: 0, complete: false, name: q('name').slice(0, 120) };
+      } else if (!o.delivery[kind] || o.delivery[kind].size !== size || o.delivery[kind].received !== part) {
         return json({ error: 'The upload got out of step. Please start it again.' }, 409);
       }
-      await putPiece(o.id, 'audio', part, buf);
-      o.delivery.audio.received = part + 1;
-      o.delivery.audio.complete = part + 1 === parts;
+      await putPiece(o.id, kind, part, buf);
+      o.delivery[kind].received = part + 1;
+      o.delivery[kind].complete = part + 1 === parts;
       await putOrder(o); return json(publicDelivery(o.delivery));
     }
     return json({ error: 'Unknown file.' }, 400);
   }
 
   if (req.method === 'DELETE') {
-    if (kind !== 'audio' && kind !== 'photo') return json({ error: 'Unknown file.' }, 400);
+    if (!['audio', 'photo', 'pdf'].includes(kind)) return json({ error: 'Unknown file.' }, 400);
     await deleteFiles(o.id, kind); delete o.delivery[kind];
     await putOrder(o); return json(publicDelivery(o.delivery));
   }

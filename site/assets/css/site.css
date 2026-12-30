@@ -325,3 +325,13 @@ section.s.about{padding-top:0}
 .sample{position:relative}
 section.s.sample{padding-top:clamp(56px,6vw,88px)}
 section.s.how{padding-bottom:clamp(56px,7vw,104px)}
+.rd-pdf{margin:0 0 48px;padding:0 0 40px;border-bottom:1px solid var(--rule)}
+.rd-pdf p{margin:0 0 24px;max-width:44ch}
+.rd-pdf .rd-pdf-act{display:flex;align-items:center;gap:24px;flex-wrap:wrap;margin:0;max-width:none}
+.rd-pdf-st{display:block;margin-top:12px;font:400 .88rem/1.5 var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
+.rd-pdf-st:empty{display:none}
+.rd-pdf .dl{margin-top:0}
+.sgrid{display:grid;grid-template-columns:minmax(0,6fr) minmax(0,5fr);gap:clamp(40px,7vw,120px);align-items:start}
+.sgrid>div:first-child{position:sticky;top:120px}
+@media (max-width:900px){.sgrid{grid-template-columns:1fr}.sgrid>div:first-child{position:static}}
+.player button[disabled]{opacity:.5}

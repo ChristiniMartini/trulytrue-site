@@ -189,8 +189,12 @@ import { loadSite, loadMode, esc, money, chrome } from './common.js';
             ${d.audio?.complete ? `<button type="button" class="btn ghost" id="dv-listen" style="min-height:44px">Listen</button><audio id="dv-au" controls hidden style="width:100%"></audio><p class="dv-meta">${esc(d.audio.name || 'Recording')} · ${mb(d.audio.size)} · <button type="button" class="lnk" id="dv-rma">Remove</button></p>` : d.audio ? '<p class="dv-meta">Upload didn’t finish. Please choose the file again.</p>' : '<p class="dv-meta">None yet. A voice memo (M4A) from your phone is perfect.</p>'}
             <label class="btn ghost dv-pick">${d.audio?.complete ? 'Replace recording' : 'Choose recording'}<input type="file" accept="audio/*,.m4a,.mp3,.wav" id="dv-audio" hidden></label>
             <div class="dv-bar" hidden id="dv-bar"><i id="dv-fill"></i></div><p class="dv-st" id="dv-ast" role="status"></p></div>` : ''}
+          <div class="dv-item"><p class="dv-h">Reading PDF</p>
+            ${d.pdf?.complete ? `<button type="button" class="btn ghost" id="dv-openpdf" style="min-height:44px">Open PDF</button><p class="dv-meta">${esc(d.pdf.name || 'Reading.pdf')} · ${mb(d.pdf.size)} · <button type="button" class="lnk" id="dv-rmpdf">Remove</button></p>` : `<p class="dv-meta">${recorded ? 'Optional' : 'None yet'}</p>`}
+            <label class="btn ghost dv-pick">${d.pdf?.complete ? 'Replace PDF' : 'Choose PDF'}<input type="file" accept="application/pdf,.pdf" id="dv-pdf" hidden></label>
+            <div class="dv-bar" hidden id="dv-pbar"><i id="dv-pfill"></i></div><p class="dv-st" id="dv-pdst" role="status"></p></div>
         </div>
-        ${recorded ? '' : `<div class="field" style="margin-top:22px"><label for="dv-text">Written reading</label><textarea id="dv-text" style="min-height:280px" placeholder="Paste or write the reading here. Leave a blank line between paragraphs.">${esc(d.text || '')}</textarea></div>`}
+        ${recorded ? '' : `<div class="field" style="margin-top:22px"><label for="dv-text">Written reading (not needed if you attach a PDF)</label><textarea id="dv-text" style="min-height:280px" placeholder="Paste or write the reading here. Leave a blank line between paragraphs.">${esc(d.text || '')}</textarea></div>`}
         <div class="field" style="margin-top:18px"><label for="dv-note">A short personal note (optional, shown at the end)</label><textarea id="dv-note" style="min-height:90px">${esc(d.note || '')}</textarea></div>
         <div class="act">
           <button type="button" class="btn ghost" id="dv-save">Save</button>
@@ -220,27 +224,39 @@ import { loadSite, loadMode, esc, money, chrome } from './common.js';
         try { st.textContent = 'Uploading…'; await save(); d = { ...d, ...(await put(`id=${id}&kind=photo`, await shrink(f))) }; draw(); }
         catch (x) { st.textContent = x.message === 'auth' ? '' : (x.message || 'That photo couldn’t be read. Try a JPEG.'); }
       };
-      const ai = document.getElementById('dv-audio');
-      if (ai) ai.onchange = async e => {
-        const f = e.target.files[0]; if (!f) return;
-        const st = document.getElementById('dv-ast'), bar = document.getElementById('dv-bar'), fill = document.getElementById('dv-fill');
-        const parts = Math.ceil(f.size / CHUNK); bar.hidden = false;
-        try {
-          await save();
-          for (let i = 0; i < parts; i++) {
-            st.textContent = `Uploading ${Math.round(i / parts * 100)}%`; fill.style.width = `${i / parts * 100}%`;
-            let tries = 0;
-            for (;;) {
-              try { d = { ...d, ...(await put(`id=${id}&kind=audio&part=${i}&parts=${parts}&size=${f.size}&name=${encodeURIComponent(f.name)}`, f.slice(i * CHUNK, Math.min(f.size, (i + 1) * CHUNK)))) }; break; }
-              catch (x) { if (++tries > 2 || /choose|too long|step/.test(x.message)) throw x; await new Promise(r => setTimeout(r, 1500 * tries)); }
+      const upload = (inputId, kind, stId, barId, fillId, done) => {
+        const el = document.getElementById(inputId); if (!el) return;
+        el.onchange = async e => {
+          const f = e.target.files[0]; if (!f) return;
+          const st = document.getElementById(stId), bar = document.getElementById(barId), fill = document.getElementById(fillId);
+          const parts = Math.ceil(f.size / CHUNK); bar.hidden = false;
+          try {
+            await save();
+            for (let i = 0; i < parts; i++) {
+              st.textContent = `Uploading ${Math.round(i / parts * 100)}%`; fill.style.width = `${i / parts * 100}%`;
+              let tries = 0;
+              for (;;) {
+                try { d = { ...d, ...(await put(`id=${id}&kind=${kind}&part=${i}&parts=${parts}&size=${f.size}&name=${encodeURIComponent(f.name)}`, f.slice(i * CHUNK, Math.min(f.size, (i + 1) * CHUNK)))) }; break; }
+                catch (x) { if (++tries > 2 || /choose|too long|too large|step/.test(x.message)) throw x; await new Promise(r => setTimeout(r, 1500 * tries)); }
+              }
             }
-          }
-          draw(); document.getElementById('dv-msg').textContent = 'Recording uploaded.';
-        } catch (x) { bar.hidden = true; st.textContent = x.message || 'Upload failed. Please try again.'; }
+            draw(); document.getElementById('dv-msg').textContent = done;
+          } catch (x) { bar.hidden = true; st.textContent = x.message || 'Upload failed. Please try again.'; }
+        };
+      };
+      upload('dv-audio', 'audio', 'dv-ast', 'dv-bar', 'dv-fill', 'Recording uploaded.');
+      upload('dv-pdf', 'pdf', 'dv-pdst', 'dv-pbar', 'dv-pfill', 'PDF uploaded.');
+      const op = document.getElementById('dv-openpdf');
+      if (op) op.onclick = async () => {
+        const w = window.open('', '_blank'); op.disabled = true; op.textContent = 'Loading…';
+        try { const u = await fileUrl(o.id, 'pdf', d.pdf.size, 'application/pdf'); if (w) w.location = u; else location.href = u; op.textContent = 'Open PDF'; }
+        catch { w?.close(); op.textContent = 'Couldn’t load. Try again'; }
+        op.disabled = false;
       };
       const rm = kind => async e => { if (!confirmIt(e.target, 'Click again to remove')) return; d = { ...d, ...(await api(`/api/admin/delivery?id=${id}&kind=${kind}`, { method: 'DELETE' })) }; if (!d[kind]) delete d[kind]; draw(); };
       document.getElementById('dv-rmp')?.addEventListener('click', rm('photo'));
       document.getElementById('dv-rma')?.addEventListener('click', rm('audio'));
+      document.getElementById('dv-rmpdf')?.addEventListener('click', rm('pdf'));
       document.getElementById('dv-save').onclick = async () => { await save(); msg('Saved.'); };
       document.getElementById('dv-prev').onclick = async () => { await save(); window.open(`reading.html?order=${id}&preview=1`, '_blank'); };
       document.getElementById('dv-send').onclick = async e => {

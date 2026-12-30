@@ -6,7 +6,8 @@ import { sha256, safeEq, token } from './util.mjs';
 
 export const CHUNK = 3 * 1024 * 1024;           // bytes per stored piece (and per streamed response)
 export const MAX_AUDIO = 200 * 1024 * 1024;      // about three hours of voice memo
-export const MAX_PHOTO = CHUNK;                  // the order area shrinks photos before upload
+export const MAX_PHOTO = CHUNK;
+export const MAX_PDF = 60 * 1024 * 1024;                  // the order area shrinks photos before upload
 const files = () => getStore({ name: 'deliveries', consistency: 'strong' });
 
 export const keepDays = () => site.retention.deleteReadingDaysAfterDelivery || 90;
@@ -71,6 +72,8 @@ export async function serveFile(req, o, kind) {
 }
 
 /* ---------- images ---------- */
+export const isPdf = buf => String.fromCharCode(...new Uint8Array(buf.slice(0, 5))) === '%PDF-';
+
 export function imageKind(buf) {
   const b = new Uint8Array(buf.slice(0, 12));
   if (b[0] === 0xff && b[1] === 0xd8 && b[2] === 0xff) return 'image/jpeg';
@@ -84,7 +87,7 @@ export function readyToSend(o, reading) {
   const d = o.delivery || {}, recorded = /record/i.test(reading?.format || '');
   const missing = [];
   if (recorded && !d.audio?.complete) missing.push('the recording');
-  if (!recorded && !String(d.text || '').trim()) missing.push('the written reading');
+  if (!recorded && !String(d.text || '').trim() && !d.pdf?.complete) missing.push('the written reading or its PDF');
   return { ok: !missing.length, missing, recorded };
 }
 
@@ -92,5 +95,6 @@ export function readyToSend(o, reading) {
 export const publicDelivery = d => d && ({
   text: d.text || '', note: d.note || '', sentAt: d.sentAt || null,
   audio: d.audio ? { size: d.audio.size, type: d.audio.type, complete: !!d.audio.complete, name: d.audio.name || '' } : null,
-  photo: d.photo ? { size: d.photo.size, type: d.photo.type } : null
+  photo: d.photo ? { size: d.photo.size, type: d.photo.type } : null,
+  pdf: d.pdf ? { size: d.pdf.size, type: d.pdf.type, complete: !!d.pdf.complete, name: d.pdf.name || '' } : null
 });
