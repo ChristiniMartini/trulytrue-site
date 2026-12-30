@@ -22,8 +22,8 @@ import { loadSite, loadMode, esc, money, etaFor, chrome } from './common.js';
       <span class="pr">${esc(money(r.price, cur))}</span></label>`).join('');
 
   const q = $('question');
-  q.maxLength = lim.questionMaxChars;
-  const count = () => $('count').textContent = `${q.value.length} / ${lim.questionMaxChars}`;
+  const maxQ = () => sel()?.questionMaxChars || lim.questionMaxChars;
+  const count = () => { q.maxLength = maxQ(); $('count').textContent = `${q.value.length} / ${maxQ()}`; $('deep-hint').hidden = !(sel()?.questionMaxChars > lim.questionMaxChars); };
   q.addEventListener('input', count);
   $('vlimit').textContent = `up to ${Math.round(lim.voiceNoteMaxSeconds / 60)} min, ${lim.voiceNoteMaxMB} MB`;
 
@@ -36,11 +36,11 @@ import { loadSite, loadMode, esc, money, etaFor, chrome } from './common.js';
   if (offers.some(o => o.id === hash)) pick(hash);
   function pick(id) { const el = document.querySelector(`input[name=reading][value="${CSS.escape(id)}"]`); if (el) el.checked = true; }
   const save = () => { try { sessionStorage.setItem(KEY, JSON.stringify({ reading: sel()?.id, name: $('name').value, email: $('email').value, question: q.value })); } catch {} };
-  $('f').addEventListener('input', () => { save(); aside(); });
+  $('f').addEventListener('input', () => { save(); aside(); count(); });
   $('f').addEventListener('change', e => { if (e.target.type === 'checkbox') $('e-consent').textContent = ''; });
   count();
 
-  const sel = () => offers.find(o => o.id === document.querySelector('input[name=reading]:checked')?.value);
+  function sel() { return offers.find(o => o.id === document.querySelector('input[name=reading]:checked')?.value); }
 
   function aside() {
     const r = sel();

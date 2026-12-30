@@ -118,7 +118,10 @@ export function readingReadyHtml(o, reading, link, until) {
 ${[['Reading', h(reading?.name)], ['Inside', what.map(h).join('<br>')], ['Open until', h(longDate(until))]].map(([k, v], i, a) => row(k, v, i === a.length - 1).replace('width="150" style="', 'width="150" class="k" style="').replace(/<td valign="top" style="font-family/, '<td valign="top" class="v" style="font-family')).join('')}
 </table>
 <table role="presentation" cellpadding="0" cellspacing="0" border="0" style="margin:36px 0 0;"><tr><td bgcolor="${C.ink}" style="background:${C.ink};"><a href="${h(link)}" style="display:inline-block;padding:16px 28px;font-family:${SANS};font-size:13px;line-height:16px;letter-spacing:2px;text-transform:uppercase;color:#ffffff;text-decoration:none;">Open your reading</a></td></tr></table>
-<p style="margin:36px 0 0;font-family:${SANS};font-size:15px;line-height:24px;color:${C.muted};">This link is private to you. ${recorded ? 'You can download the recording to keep. ' : ''}The page closes on ${h(longDate(until))}. If anything is unclear, just reply to this email.</p>
+${reading?.followUpDays ? `<p style="margin:28px 0 0;font-family:${SANS};font-size:15px;line-height:24px;color:${C.ink};">Your reading includes one follow-up question. Just reply to this email with it within ${reading.followUpDays === 7 ? 'seven' : reading.followUpDays} days.</p>` : ''}
+<p style="margin:36px 0 0;font-family:${SANS};font-size:15px;line-height:24px;color:${C.muted};">${reading?.followUpDays ? `Your reading includes one follow-up question. Just reply to this email with it within ${reading.followUpDays === 7 ? 'seven' : reading.followUpDays} days.
+
+` : ''}This link is private to you. ${recorded ? 'You can download the recording to keep. ' : ''}The page closes on ${h(longDate(until))}. If anything is unclear, just reply to this email.</p>
 <p style="margin:32px 0 0;font-family:${SERIF};font-style:italic;font-size:22px;line-height:28px;color:${C.ink};">Christine</p>
 </td></tr>
 <tr><td class="px" style="padding:48px 48px 44px;"><p style="margin:0;padding-top:20px;border-top:1px solid ${C.rule};font-family:${SANS};font-size:14px;line-height:21px;color:${C.muted};">${h(site.copy.footer.scope)}</p>

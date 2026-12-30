@@ -27,26 +27,28 @@
         "One question, in your own words",
         "A three-card spread, drawn for you",
         "A photo of your spread",
-        "A personal, written reading that gets to the heart of the matter"
+        "A personal written reading, as a PDF"
       ],
       "turnaround": "48 hours",
       "eta": {
         "hours": 48
       },
-      "delivery": "By email"
+      "delivery": "By email",
+      "questionMaxChars": 700
     },
     {
       "id": "deeper",
       "enabled": true,
       "name": "A Deeper Look",
       "price": 6500,
-      "format": "Recorded reading",
-      "summary": "More room to explore, spoken in my own voice. Listen whenever you are ready.",
+      "format": "Expanded written reading",
+      "summary": "More cards and more room to explore, with a follow-up question once you’ve read it.",
       "includes": [
-        "One question, in your own words",
-        "A three- to five-card spread, drawn for you",
+        "One question, with room to share the background",
+        "A five-card spread, drawn for you",
         "A photo of your spread",
-        "A private recorded reading"
+        "A longer, more detailed written reading, as a PDF",
+        "One follow-up question by email, within seven days"
       ],
       "turnaround": "3–5 business days",
       "eta": {
@@ -55,7 +57,9 @@
           5
         ]
       },
-      "delivery": "Private link by email"
+      "delivery": "By email",
+      "questionMaxChars": 2000,
+      "followUpDays": 7
     },
     {
       "id": "together",
@@ -135,7 +139,7 @@
     "readings": {
       "label": "Readings",
       "headline": "What’s been on your mind?",
-      "intro": "Both readings start with one question and a spread drawn just for you. Choose how you’d like to receive it.",
+      "intro": "Both readings start with one question and a spread drawn just for you, written up as a PDF to keep. Choose how deep you’d like to go.",
       "capacityNote": "I take a small number of readings each week so each one gets proper attention.",
       "live": {
         "text": "A limited number of private, one-on-one readings via Zoom are available by request.",
@@ -148,7 +152,7 @@
       "steps": [
         {
           "title": "Choose a reading type",
-          "body": "Written or recorded. Both are private and made for you alone."
+          "body": "Three cards or five. Both are written, private and made for you alone."
         },
         {
           "title": "Share your question",
@@ -156,7 +160,7 @@
         },
         {
           "title": "Receive your reading",
-          "body": "Within 48 hours for a written reading, or 3–5 business days for a recording. Sent privately to your inbox. No appointment, no account."
+          "body": "Within 48 hours for A Little Clarity, or three to five business days for A Deeper Look. Sent privately to your inbox as a PDF. No appointment, no account."
         }
       ]
     },
@@ -183,8 +187,8 @@
           "a": "I don’t answer questions about medical, legal, financial or mental-health matters, pregnancy, death, or what a specific person is thinking or will do. Tarot can’t predict the future or offer certainty, and I won’t pretend it can. If you’re in crisis, please contact a local emergency service or a crisis line."
         },
         {
-          "q": "What’s the difference between written and recorded?",
-          "a": "A Little Clarity is a personal, written reading that gets to the heart of the matter, sent by email with a photo of your three-card spread. A Deeper Look uses three to five cards and is a recording in my own voice, sent as a private link, also with a photo of your spread."
+          "q": "What’s the difference between the two readings?",
+          "a": "A Little Clarity is a personal, written reading that gets to the heart of the matter, using three cards. A Deeper Look uses five cards and goes further: you can share more background with your question, the reading is longer and more detailed, and you can send me one follow-up question by email within seven days of receiving it. Both arrive as a PDF to keep, with a photo of your spread."
         },
         {
           "q": "When will I receive it?",
@@ -243,9 +247,9 @@
     },
     "samplePdf": {
       "show": true,
-      "label": "Sample written reading",
+      "label": "Sample reading",
       "headline": "See what you’ll receive.",
-      "body": "A sample of A Little Clarity, laid out just as your written reading will be: your question, a photo of your spread, and what the cards bring forward.",
+      "body": "A sample of A Little Clarity, laid out just as your reading will be: your question, a photo of your spread, and what the cards bring forward.",
       "button": "Read the sample",
       "file": "assets/Truly%20True%20Sample%20Reading.pdf",
       "pages": [

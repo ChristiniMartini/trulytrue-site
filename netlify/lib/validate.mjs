@@ -1,8 +1,9 @@
 import site, { reading } from './site.mjs';
 const clean = (v, max) => String(v ?? '').replace(/[\u0000-\u0008\u000B\u000C\u000E-\u001F\u007F]/g, '').trim().slice(0, max);
 export function validateOrder(f) {
-  const errors = {}, max = site.form.questionMaxChars;
+  const errors = {};
   const r = reading(clean(f.reading, 40));
+  const max = r?.questionMaxChars || site.form.questionMaxChars;
   if (!r) errors.reading = 'Please choose a reading.';
   const name = clean(f.name, 60);
   if (!name) errors.name = 'Please add a name.';

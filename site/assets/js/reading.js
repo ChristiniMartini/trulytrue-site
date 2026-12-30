@@ -36,6 +36,8 @@ import { loadSite, loadMode, esc, chrome } from './common.js';
   try { const r = await fetch(api(), { headers: auth }); if (!r.ok) throw 0; d = await r.json(); } catch { return missing(); }
 
   const recorded = !!d.audio, rc = site.copy.reading || {};
+  const rdef = site.readings.find(x => x.name === d.reading) || {};
+  const fu = rdef.followUpDays && d.sentAt ? new Date(new Date(d.sentAt).getTime() + rdef.followUpDays * 864e5) : null;
   box.innerHTML = `
     ${d.preview ? '<div class="prev">Preview. This is what your customer will see.</div>' : ''}
     <section class="rd-band"><div class="wrap">
@@ -60,6 +62,7 @@ import { loadSite, loadMode, esc, chrome } from './common.js';
     </div></section>
     <div class="after"><div class="wrap"><div>
       <p>This page is private to you and stays open until <b>${esc(longDate(d.availableUntil))}</b>.${recorded ? ' Download the recording if you’d like to keep it.' : d.pdf ? ' Save the PDF if you’d like to keep it.' : ''}</p>
+      ${fu ? `<p>Your reading includes one follow-up question. Reply to your email with it by <b>${esc(longDate(fu))}</b> and I’ll answer it briefly in writing.</p>` : ''}
       <p>Questions? Reply to your email, or write to <a href="mailto:${esc(mail)}">${esc(mail)}</a>.</p>
     </div></div></div>`;
   document.title = `Your reading | Truly True`;
