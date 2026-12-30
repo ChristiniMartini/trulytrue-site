@@ -21,13 +21,15 @@
       "enabled": true,
       "name": "A Little Clarity",
       "price": 3500,
-      "format": "Written reading",
-      "summary": "A considered written reading for one question, sent to your inbox.",
+      "format": "Three-card written reading",
+      "summary": "For a specific question, decision or area of life where you could use a little clarity.",
       "includes": [
-        "One question, in your own words",
-        "A three-card spread, drawn for you",
-        "A photo of your spread",
-        "A personal written reading, as a PDF"
+        "Three-card spread",
+        "Photograph of your cards",
+        "Individual card interpretations",
+        "A synthesized reading",
+        "Three personalized reflection questions",
+        "Beautifully designed PDF"
       ],
       "turnaround": "48 hours",
       "eta": {
@@ -41,14 +43,16 @@
       "enabled": true,
       "name": "A Deeper Look",
       "price": 6500,
-      "format": "Expanded written reading",
-      "summary": "More cards and more room to explore, with a follow-up question once you’ve read it.",
+      "format": "Six-card written reading",
+      "summary": "For more complex situations, recurring patterns or a deeper understanding of where you are in your life.",
       "includes": [
-        "One question, with room to share the background",
-        "A five-card spread, drawn for you",
-        "A photo of your spread",
-        "A longer, more detailed written reading, as a PDF",
-        "One follow-up question by email, within seven days"
+        "Six-card spread",
+        "Photograph of your cards",
+        "Individual card interpretations",
+        "Deeper exploration of underlying themes and connections",
+        "Personalized guidance and practical next steps",
+        "Reflection questions",
+        "Beautifully designed PDF"
       ],
       "turnaround": "3–5 business days",
       "eta": {
@@ -58,8 +62,7 @@
         ]
       },
       "delivery": "By email",
-      "questionMaxChars": 2000,
-      "followUpDays": 7
+      "questionMaxChars": 2000
     },
     {
       "id": "together",
@@ -152,7 +155,7 @@
       "steps": [
         {
           "title": "Choose a reading type",
-          "body": "Three cards or five. Both are written, private and made for you alone."
+          "body": "Three cards or six. Both are written, private and made for you alone."
         },
         {
           "title": "Share your question",
@@ -188,7 +191,7 @@
         },
         {
           "q": "What’s the difference between the two readings?",
-          "a": "A Little Clarity is a personal, written reading that gets to the heart of the matter, using three cards. A Deeper Look uses five cards and goes further: you can share more background with your question, the reading is longer and more detailed, and you can send me one follow-up question by email within seven days of receiving it. Both arrive as a PDF to keep, with a photo of your spread."
+          "a": "A Little Clarity is a focused, three-card reading for one question. A Deeper Look goes further than more cards: it uses my six-card Truly True spread to explore where you are now, what’s beneath the surface, what you may be overlooking, what’s asking to be released, what’s available to you, and a way forward. Both arrive as a beautifully designed PDF with a photograph of your cards."
         },
         {
           "q": "When will I receive it?",
