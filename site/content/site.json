@@ -118,7 +118,10 @@
     "hero": {
       "kicker": "Tarot for real life",
       "headline": "A little clarity in a complicated world.",
-      "body": "Sometimes it helps to look at what’s going on in your life from a different perspective.",
+      "body": [
+        "Sometimes we’re too close to our own lives to see them clearly.",
+        "One of the things I love about tarot is its ability to bring something into focus that may have been there all along."
+      ],
       "cta": "Explore readings",
       "note": "Private, unhurried readings by email.\nNo appointment needed."
     },

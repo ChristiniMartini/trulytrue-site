@@ -87,7 +87,7 @@ h3{font-size:clamp(1.3rem,1.8vw,1.55rem)}
 .hero-copy{max-width:520px}
 .hero .kicker{color:var(--muted);margin:0 0 36px}
 .hero h1{max-width:12ch;margin:0 0 32px;text-wrap:balance}
-.hero .lede{max-width:36ch;margin:0 0 44px;color:var(--muted);text-wrap:pretty}
+.hero .lede{max-width:36ch;margin:0 0 44px;color:var(--muted);text-wrap:pretty}.hero .lede p{margin:0}.hero .lede p+p{margin-top:.9em}
 .hero .note{margin:40px 0 0;padding-top:18px;border-top:1px solid var(--rule);max-width:420px;font:italic 400 1.02rem/1.5 var(--display);color:var(--muted);white-space:pre-line}
 @media (max-width:860px){
   .hero{padding-top:28px}

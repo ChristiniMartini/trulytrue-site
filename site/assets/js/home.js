@@ -9,6 +9,7 @@ import { loadSite, loadMode, esc, money, photo, chrome, reveal } from './common.
   $('ph-hero').innerHTML = photo(site.images.hero, 'hero', true);
   $('ph-portrait').innerHTML = photo(site.images.portrait, 'hands');
   if (site.images.portrait?.mono) $('ph-portrait').classList.add('mono');
+  $('hero-body').innerHTML = [].concat(c.hero.body).map(p => `<p>${esc(p)}</p>`).join('');
   $('app-body').innerHTML = c.approach.body.map(p => `<p>${esc(p)}</p>`).join('');
   $('themes').innerHTML = c.approach.themes.map(t => `<li>${esc(t)}</li>`).join('');
   $('about-body').innerHTML = c.about.body.map(p => `<p>${esc(p)}</p>`).join('');
