@@ -11,12 +11,12 @@ import { loadSite, loadMode, esc, money, etaFor, chrome } from './common.js';
     const paid = ['paid', 'in_progress', 'delivered'].includes(o.status);
     box.innerHTML = `
       ${demo ? `<div class="notice"><p><b>Demo preview, not a real order.</b> No payment was taken and no email was sent. Once checkout is connected, customers see this page only after their payment is confirmed.</p></div>` : ''}
-      <p class="status"><i aria-hidden="true"></i>${demo ? 'Demo: payment would be confirmed here' : paid ? 'Payment received' : o.status === 'refunded' ? 'Refunded' : 'Confirming payment'}</p>
+      <p class="status"><i aria-hidden="true"></i>${demo ? 'Demo: payment would be confirmed here' : paid ? (o.gift ? 'Booked' : 'Payment received') : o.status === 'refunded' ? 'Refunded' : 'Confirming payment'}</p>
       <h1>${paid ? `Thank you, ${esc(String(o.name || "").trim().split(/\s+/)[0])}.` : 'Almost there.'}</h1>
       <p class="lede" style="max-width:60ch">${paid ? `Your question is with me now. I’ll sit with it properly and send your reading to <b>${esc(o.email)}</b>.` : `We’re waiting for the payment provider to confirm. This page will update on its own.`}</p>
       <dl class="review" style="margin-top:40px">
         <div><dt>Order</dt><dd>${esc(o.id)}</dd><span></span></div>
-        <div><dt>Reading</dt><dd>${esc(r.name || o.reading)} · ${esc(money(o.amount ?? r.price ?? 0, site.business.currency))}</dd><span></span></div>
+        <div><dt>Reading</dt><dd>${esc(r.name || o.reading)} · ${o.gift ? 'Free' : esc(money(o.amount ?? r.price ?? 0, site.business.currency))}</dd><span></span></div>
         <div><dt>Expected</dt><dd>${esc(o.eta || etaFor(r))}<br><small style="color:var(--muted);font-size:.9rem">${esc(r.turnaround || "")}. I’ll email if anything changes.</small></dd><span></span></div>
         <div><dt>Delivery</dt><dd>${esc(r.delivery || 'By email')}, with a photo of your spread</dd><span></span></div>
       </dl>

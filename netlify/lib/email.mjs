@@ -1,7 +1,8 @@
 // Order emails via Resend. Sensitive content (questions, voice notes) is never put in email.
 import site, { env, siteUrl } from './site.mjs';
 export const emailReady = () => !!(env('RESEND_API_KEY') && env('EMAIL_FROM'));
-const money = c => `$${(c / 100).toFixed(c % 100 ? 2 : 0)}`;
+const dollars = c => `$${(c / 100).toFixed(c % 100 ? 2 : 0)}`;
+const price = o => o.gift ? 'Free' : dollars(o.amount);
 
 const h = v => String(v ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 const firstName = n => String(n || '').trim().split(/\s+/)[0] || 'there';
@@ -26,14 +27,14 @@ export function confirmationHtml(o, reading, statusLink) {
 <tr><td class="px" style="padding:44px 48px 0;"><a href="${h(url)}"><img src="${h(url)}/assets/logo-ink.png" width="130" height="42" alt="Truly True" style="display:block;border:0;width:130px;height:auto;"></a></td></tr>
 <tr><td class="px" style="padding:36px 48px 0;"><div style="border-top:1px solid ${C.rule};height:1px;line-height:1px;font-size:1px;">&nbsp;</div></td></tr>
 <tr><td class="px" style="padding:48px 48px 0;">
-<p style="margin:0 0 18px;${LABEL}">Payment received</p>
+<p style="margin:0 0 18px;${LABEL}">${o.gift ? 'Booked' : 'Payment received'}</p>
 <h1 style="margin:0 0 20px;font-family:${SERIF};font-weight:400;font-size:36px;line-height:42px;color:${C.ink};">Thank you, ${h(firstName(o.name))}.</h1>
 <p style="margin:0 0 36px;font-family:${SANS};font-size:16px;line-height:26px;color:${C.ink};">Your question is with me now. I’ll sit with it properly and send your reading to this address.</p>
 <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0">
-${[['Order', h(o.id)], ['Reading', `${h(reading.name)} · ${money(o.amount)}`], ['Expected', `${h(o.eta)}<br><span style="color:${C.muted};font-size:14px;">${h(reading.turnaround)}</span>`], ['Includes', reading.includes.map(h).join('<br>')]].map(([k, v], i, a) => row(k, v, i === a.length - 1).replace('width="150" style="', 'width="150" class="k" style="').replace(/<td valign="top" style="font-family/, '<td valign="top" class="v" style="font-family')).join('')}
+${[['Order', h(o.id)], ['Reading', `${h(reading.name)} · ${price(o)}`], ['Expected', `${h(o.eta)}<br><span style="color:${C.muted};font-size:14px;">${h(reading.turnaround)}</span>`], ['Includes', reading.includes.map(h).join('<br>')]].map(([k, v], i, a) => row(k, v, i === a.length - 1).replace('width="150" style="', 'width="150" class="k" style="').replace(/<td valign="top" style="font-family/, '<td valign="top" class="v" style="font-family')).join('')}
 </table>
 <table role="presentation" cellpadding="0" cellspacing="0" border="0" style="margin:36px 0 0;"><tr><td bgcolor="${C.ink}" style="background:${C.ink};"><a href="${h(statusLink)}" style="display:inline-block;padding:16px 28px;font-family:${SANS};font-size:13px;line-height:16px;letter-spacing:2px;text-transform:uppercase;color:#ffffff;text-decoration:none;">View your order</a></td></tr></table>
-<p style="margin:36px 0 0;font-family:${SANS};font-size:15px;line-height:24px;color:${C.muted};">If you’d like to change something, or cancel before I begin for a full refund, just reply to this email.</p>
+<p style="margin:36px 0 0;font-family:${SANS};font-size:15px;line-height:24px;color:${C.muted};">${o.gift ? 'If you’d like to change something, just reply to this email.' : 'If you’d like to change something, or cancel before I begin for a full refund, just reply to this email.'}</p>
 <p style="margin:32px 0 0;font-family:${SERIF};font-style:italic;font-size:22px;line-height:28px;color:${C.ink};">Christine</p>
 </td></tr>
 <tr><td class="px" style="padding:48px 48px 44px;"><p style="margin:0;padding-top:20px;border-top:1px solid ${C.rule};font-family:${SANS};font-size:14px;line-height:21px;color:${C.muted};">${h(site.copy.footer.scope)}</p>
@@ -62,11 +63,11 @@ export function customerConfirmation(o, reading, statusLink) {
 Thank you. Your question is with me now.
 
 Order: ${o.id}
-Reading: ${reading.name}, ${money(o.amount)}
+Reading: ${reading.name}, ${price(o)}
 What you’ll receive: ${reading.includes.join('; ')}
 Expected: ${o.eta} (${reading.turnaround})
 
-I’ll send your reading to this address. If you’d like to change something, or cancel before I begin for a full refund, just reply to this email.
+I’ll send your reading to this address. ${o.gift ? 'If you’d like to change something, just reply to this email.' : 'If you’d like to change something, or cancel before I begin for a full refund, just reply to this email.'}
 
 Order status: ${statusLink}
 
@@ -80,10 +81,10 @@ ${site.copy.footer.scope}`
 export function ownerNotice(o, reading) {
   return send({
     to: env('OWNER_EMAIL') || site.business.email,
-    subject: `New paid reading: ${reading.name} (${o.id})`,
-    text: `A new reading has been paid.
+    subject: `${o.gift ? 'New free reading' : 'New paid reading'}: ${reading.name} (${o.id})`,
+    text: `${o.gift ? 'A new reading has been booked with a free code.' : 'A new reading has been paid.'}
 
-${o.id} · ${reading.name} · ${money(o.amount)}
+${o.id} · ${reading.name} · ${o.gift ? `Free, code ${o.gift}${o.giftLabel ? ` (${o.giftLabel})` : ''}` : dollars(o.amount)}
 Due: ${new Date(o.due).toLocaleString('en-US', { weekday: 'short', month: 'short', day: 'numeric', hour: 'numeric', minute: '2-digit', timeZone: site.business.timezone })}
 Voice note: ${o.hasVoice ? 'yes' : 'no'}
 

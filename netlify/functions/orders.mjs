@@ -5,6 +5,9 @@ import { provider } from '../lib/payments/index.mjs';
 import { capacity } from '../lib/capacity.mjs';
 import { putOrder, putAudio, limited } from '../lib/store.mjs';
 import { orderId, token, sha256, audioKind, etaFor } from '../lib/util.mjs';
+import { checkCode, redeemCode } from '../lib/codes.mjs';
+import { customerConfirmation, ownerNotice } from '../lib/email.mjs';
+import { addSubscriber } from '../lib/subscribers.mjs';
 
 const POLICY_VERSION = '2026-12-draft';
 
@@ -49,6 +52,13 @@ export default async (req, context) => {
   const cap = await capacity();
   if (cap.remaining <= 0) return json({ error: `This week’s readings are taken. Booking reopens ${cap.reopens}. Nothing has been charged.` }, 409);
 
+  let gift = null;
+  if (field('code')) {
+    const c = await checkCode(field('code'), v.value.reading.id);
+    if (!c.ok) return json({ error: c.error }, 422);
+    gift = c.rec;
+  }
+
   const now = new Date(), t = token(), r = v.value.reading;
   const order = {
     id: orderId(), tokenHash: sha256(t),
@@ -61,6 +71,18 @@ export default async (req, context) => {
     history: [{ status: 'new', at: now.toISOString() }]
   };
   if (voice) await putAudio(order.id, voice.buf, voice.kind);
+
+  if (gift) {
+    Object.assign(order, { amount: 0, gift: gift.code, giftLabel: gift.label || '', status: 'paid', paidAt: now.toISOString() });
+    order.history.push({ status: 'paid', at: now.toISOString(), by: `code ${gift.code}` });
+    await putOrder(order);
+    await redeemCode(gift.code, order);
+    const link = `${siteUrl()}/thanks.html?order=${order.id}&t=${t}`;
+    await customerConfirmation(order, r, link).catch(e => console.warn('confirmation failed:', e.message));
+    await ownerNotice(order, r).catch(e => console.warn('owner notice failed:', e.message));
+    if (order.newsletter) await addSubscriber({ email: order.email, name: order.name, source: 'booking' }).catch(() => {});
+    return json({ next: link });
+  }
 
   try {
     const base = siteUrl();

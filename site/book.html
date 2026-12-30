@@ -68,6 +68,15 @@
         <h2 id="s3" tabindex="-1">Review and confirm</h2>
         <p class="hint">Check everything looks right. You can change any of it.</p>
         <dl class="review" id="review"></dl>
+        <div class="codebox" id="codebox">
+          <button type="button" class="link" id="code-open" aria-expanded="false" aria-controls="code-row">Have a code?</button>
+          <div class="code-row" id="code-row" hidden>
+            <label for="code">Code</label>
+            <div class="code-in"><input id="code" autocomplete="off" autocapitalize="characters" spellcheck="false" maxlength="24"><button type="button" class="btn ghost" id="code-apply">Apply</button></div>
+          </div>
+          <p class="code-ok" id="code-ok" role="status" hidden><span id="code-msg"></span> <button type="button" class="link" id="code-rm">Remove</button></p>
+          <p class="err" id="e-code" role="alert"></p>
+        </div>
         <label class="check"><input type="checkbox" id="c-scope" name="consentScope" required>
           <span>I’m 18 or older. I understand this reading offers reflection and perspective, does not predict outcomes, and isn’t a substitute for medical, legal, financial or mental-health advice.</span></label>
         <label class="check"><input type="checkbox" id="c-privacy" name="consentPrivacy" required>
