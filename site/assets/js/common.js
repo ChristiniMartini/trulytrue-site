@@ -27,6 +27,7 @@ export function etaFor(r, from = new Date()) {
   }
   const [min, max] = e.businessDays;
   const add = n => { const d = new Date(from); let k = 0; while (k < n) { d.setDate(d.getDate() + 1); const w = d.getDay(); if (w && w !== 6) k++; } return d; };
+  if (min === max) return `by ${add(max).toLocaleDateString('en-US', day)}`;
   return `${add(min).toLocaleDateString('en-US', day)} – ${add(max).toLocaleDateString('en-US', day)}`;
 }
 

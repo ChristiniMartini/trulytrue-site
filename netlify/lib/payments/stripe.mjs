@@ -11,7 +11,7 @@ export async function createCheckout({ order, reading, successUrl, cancelUrl }) 
     'line_items[0][price_data][currency]': order.currency,
     'line_items[0][price_data][unit_amount]': String(order.amount),
     'line_items[0][price_data][product_data][name]': `${reading.name} (tarot reading)`,
-    'line_items[0][price_data][product_data][description]': `${reading.format}. Delivered within ${reading.turnaround}.`,
+    'line_items[0][price_data][product_data][description]': `${reading.format}. Delivered in ${reading.turnaround.replace(/^up/i, 'up')}.`,
     customer_email: order.email,
     client_reference_id: order.id,
     'metadata[order_id]': order.id,

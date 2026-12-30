@@ -16,6 +16,7 @@ export function etaFor(r, from = new Date(), tz = 'America/Los_Angeles') {
   }
   const [min, max] = e.businessDays;
   const add = n => { const d = new Date(from); let k = 0; while (k < n) { d.setUTCDate(d.getUTCDate() + 1); const w = d.getUTCDay(); if (w && w !== 6) k++; } return d; };
+  if (min === max) return { due: add(max), text: `by ${add(max).toLocaleDateString('en-US', day)}` };
   return { due: add(max), text: `${add(min).toLocaleDateString('en-US', day)} – ${add(max).toLocaleDateString('en-US', day)}` };
 }
 
