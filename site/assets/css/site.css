@@ -324,3 +324,4 @@ section.s.about{padding-top:0}
 @media (prefers-reduced-motion:reduce){.sample-pages img{transition:none}}
 .sample{position:relative}
 section.s.sample{padding-top:clamp(56px,6vw,88px)}
+section.s.how{padding-bottom:clamp(56px,7vw,104px)}
