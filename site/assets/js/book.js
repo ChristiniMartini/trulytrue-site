@@ -19,7 +19,8 @@ import { loadSite, loadMode, esc, money, etaFor, chrome } from './common.js';
       <input type="radio" name="reading" value="${esc(r.id)}">
       <span class="r" aria-hidden="true"></span>
       <span><h3>${esc(r.name)}</h3><p>${esc(r.summary)}</p><small>${esc(r.format)} · ${esc(r.turnaround)}</small></span>
-      <span class="pr">${esc(money(r.price, cur))}</span></label>`).join('');
+      <span class="pr" data-price="${esc(r.id)}">${esc(money(r.price, cur))}</span></label>`).join('');
+  const prices = () => offers.forEach(r => { const el = document.querySelector(`[data-price="${CSS.escape(r.id)}"]`); if (el) el.textContent = code && (code.reading === 'any' || code.reading === r.id) ? 'Free' : money(r.price, cur); });
 
   const q = $('question');
   const maxQ = () => sel()?.questionMaxChars || lim.questionMaxChars;
@@ -37,7 +38,10 @@ import { loadSite, loadMode, esc, money, etaFor, chrome } from './common.js';
   function pick(id) { const el = document.querySelector(`input[name=reading][value="${CSS.escape(id)}"]`); if (el) el.checked = true; }
   const save = () => { try { sessionStorage.setItem(KEY, JSON.stringify({ reading: sel()?.id, name: $('name').value, email: $('email').value, question: q.value })); } catch {} };
   $('f').addEventListener('input', () => { save(); aside(); count(); });
-  $('f').addEventListener('change', e => { if (e.target.type === 'checkbox') $('e-consent').textContent = ''; });
+  $('f').addEventListener('change', e => {
+    if (e.target.type === 'checkbox') $('e-consent').textContent = '';
+    if (e.target.name === 'reading') { $('e-reading').textContent = ''; const r = sel(); if (code && code.reading !== 'any' && r && code.reading !== r.id) clearCode(`That code is for ${offers.find(o => o.id === code.reading)?.name || 'a different reading'}.`); }
+  });
   count();
 
   function sel() { return offers.find(o => o.id === document.querySelector('input[name=reading]:checked')?.value); }
@@ -132,18 +136,17 @@ import { loadSite, loadMode, esc, money, etaFor, chrome } from './common.js';
     $('back').hidden = s === 0;
     const last = s === 3;
     if (last) review();
+    const cb = $('codebox'); if (last) $('code-spot').append(cb); else document.querySelector(`.step[data-step="${s}"]`).append(cb);
+    cb.hidden = !(last || s <= entry);
     $('next').innerHTML = last ? (code ? 'Book my reading' : mode.live ? `Continue to secure checkout` : `Preview confirmation (demo)`) : `Continue`;
-    if (last && codeFromLink && !code && !applied) { applied = true; $('code').value = codeFromLink; openCode(); applyCode(); }
     $(`s${s}`).focus({ preventScroll: true });
     scrollTo({ top: 0, behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
   }
   $('back').onclick = () => go(Math.max(0, step - 1));
 
-  let applied = false;
-  const openCode = () => { $('code-row').hidden = false; $('code-open').hidden = true; $('code-open').setAttribute('aria-expanded', 'true'); };
   function clearCode(msg = '') {
-    code = null; $('code-ok').hidden = true; $('codebox').querySelector('#code-row').hidden = false; $('code-open').hidden = true;
-    $('e-code').textContent = msg; aside(); if (step === 3) { review(); $('next').innerHTML = mode.live ? 'Continue to secure checkout' : 'Preview confirmation (demo)'; }
+    code = null; $('code-ok').hidden = true; $('code-row').hidden = false;
+    $('e-code').textContent = msg; aside(); prices(); if (step === 3) { review(); $('next').innerHTML = mode.live ? 'Continue to secure checkout' : 'Preview confirmation (demo)'; }
   }
   async function applyCode() {
     const v = $('code').value.trim(); $('e-code').textContent = '';
@@ -155,15 +158,17 @@ import { loadSite, loadMode, esc, money, etaFor, chrome } from './common.js';
       const j = await r.json().catch(() => ({}));
       if (!r.ok || !j.ok) throw new Error(j.error || 'That code couldn’t be checked just now. Please try again.');
       code = { value: v, reading: j.reading };
-      $('code-row').hidden = true; $('code-msg').textContent = 'Code applied. There’s nothing to pay.'; $('code-ok').hidden = false;
-      review(); aside(); $('next').innerHTML = 'Book my reading';
+      if (j.reading !== 'any' && !sel()) pick(j.reading);
+      const name = j.reading === 'any' ? '' : offers.find(o => o.id === j.reading)?.name;
+      $('code-row').hidden = true; $('code-msg').textContent = `Code applied${name ? ` for ${name}` : ''}. There’s nothing to pay.`; $('code-ok').hidden = false;
+      prices(); aside(); save(); if (step === 3) { review(); $('next').innerHTML = 'Book my reading'; }
     } catch (x) { $('e-code').textContent = x.message; }
     b.disabled = false;
   }
-  $('code-open').onclick = () => { openCode(); $('code').focus(); };
   $('code-apply').onclick = applyCode;
   $('code').addEventListener('keydown', e => { if (e.key === 'Enter') { e.preventDefault(); applyCode(); } });
   $('code-rm').onclick = () => { clearCode(); $('code').value = ''; $('code').focus(); };
+  if (codeFromLink) { $('code').value = codeFromLink; applyCode(); }
 
   $('f').addEventListener('submit', async e => {
     e.preventDefault();
@@ -196,5 +201,6 @@ import { loadSite, loadMode, esc, money, etaFor, chrome } from './common.js';
     document.head.append(sc);
   }
 
-  go(sel() && hash ? 1 : 0);
+  const entry = sel() && hash ? 1 : 0;
+  go(entry);
 })();
